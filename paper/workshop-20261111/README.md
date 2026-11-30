@@ -7,6 +7,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build quantum-agent
 cp build/quantum-agent-bench.pdf Quantum_Agent_Bench.pdf
 ```
 
+
+This revision reports the eight-case fixed-response result from the local replay and the hosted model pilot separately. Use the [public replay archive](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) for the fixed example. The [earlier paper](https://github.com/itsloganmann/quantum-agent-bench/blob/4c1bdfab07613b5fbb3939cd55b36c03174d59fd/paper/workshop-20261111/Quantum_Agent_Bench.pdf) is archived at its original revision.
+
 ## Original error-correction manuscript
 
 Four pages of main text, one page of references, and three appendix pages (eight pages in one PDF). The main figures show the L1/L2/L3 failure hierarchy with raw trajectory-review counts and a verified quoted tool-action example. Written in the official ICML2026 preprint style. Authors: Logan Mann and Pranav Reddy. School-only affiliation: University of California, Santa Barbara. The PDF lists loganmann@ucsb.edu and preddy@ucsb.edu. This is a named circulation preprint, with no submission or acceptance claim.

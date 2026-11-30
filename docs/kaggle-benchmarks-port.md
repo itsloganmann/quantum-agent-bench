@@ -10,7 +10,7 @@ The [three-environment walkthrough](https://quantum-agent-bench.pages.dev/) cove
 | [Error correction](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-error-correction-pilot/2) | 4 | 4 | 0.575 |
 | [Readout](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-readout-pilot/2) | 8 | 6 | 0.601 |
 
-Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. A fixed readout submission scored 0.5000 locally and on Kaggle, with matching reports for all eight cases after excluding runtime. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
+Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. The [fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 across eight disclosed synthetic cases in a local run. The hosted Kaggle results above are separate model runs. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
 
 ## Original error-correction port plan (November 8, 2026)
 
