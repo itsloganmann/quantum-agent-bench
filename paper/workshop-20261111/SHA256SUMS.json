@@ -2,7 +2,8 @@
   ".latexmkrc": "611854694773fdac8628b4ea5966d94a97a692f1e4f32752de87ce98de2a0dfb",
   "LITERATURE_AND_NOVELTY_AUDIT.md": "3997ff7b56a14bc521c8f8b0de86f544e8f3cafa11899af0a74c430cbc3a1209",
   "QEC_Drift_Workshop_Paper.pdf": "4760427db3eec4e53dd9b2d9e0286ca6a2b57714c770b598401e53431f68b972",
-  "README.md": "0c916d3b046cc636f2b2274128a8d75c2665969c2b5d7a373df0c14ddf6c6445",
+  "Quantum_Agent_Bench.pdf": "44849c5ea21721df9253bac5e79bbc8dfa94143d4d719fff12d7a7f96fa54546",
+  "README.md": "7f2f0e3bd9a26d52dc561277856d7cf14e139ea54a11799f43fa7c89ce16c36e",
   "WORKSHOP_FORMAT_RULES.md": "b67f1fc3cc9c82ec23685b5956bd324b9e178cee22f56aaa0c7ceb9dabbfa6b9",
   "appendix.tex": "c1a4b06d6f3446daacfbe0f63544c760927e1daa82c46b07a0ad0854d3b503f2",
   "evidence/CLAIM_SCOPE_AUDIT.md": "fdebce0886dae24e9df641353502e4bf3bcf9bc5d2bd5cca3abd35f079d410ae",
@@ -24,6 +25,8 @@
   "figures/trajectory-example.pdf": "de148d0117f0acc1e02ac63799e9aaf4746f65efa2f266a0ff69ec28dd1b7c80",
   "make_figures.py": "d589bf93a0332690ec73ae551847b59f1fd3d6935828484aa29bb5f64b2f95f7",
   "paper.tex": "3923f888703f8a98f145d053a225fd4b2523571c3fcd94a1e490fd7396e4cb73",
+  "quantum-agent-bench.bib": "88f8ef439db1dea508e070b3f1314d8feeebeaff7c4a81bf48c097a60d4505b2",
+  "quantum-agent-bench.tex": "c7c0cd8d379053877f59a60f20e8ae604854bf68ff097261bb417ab14db9f6a5",
   "references.bib": "fd5fe196078e32f10e15e12f0fc92ca52ccbc63bee16f87bf62782609a7d4ae6",
   "vendor/icml2026.bst": "0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764",
   "vendor/icml2026.sty": "7cdcf90f6a59c5219e7f15c88f7ed09fcaf598dad91e6cdddc4dc3cb0e397a95"
