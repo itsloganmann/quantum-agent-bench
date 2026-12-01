@@ -7,8 +7,8 @@ An arm table is a graded parquet from agent/envs_grade.py, or a CSV with the sam
 model, rollout, outcome, pass_rate, score). data/envs_hard/pilot_heldout_2026-11-26.csv holds
 the agent pilot of docs/envs-results.md, one row per rollout, graded by the same pass rule.
 
-A task (one task folder in envs/, hard tier) is kept when the best model's pass rate is below
-`threshold` in envs/config.json (0.75). The pass rate is `awareness.passed` per instance on the
+A hard-tier task is kept when the best model setting passes below the threshold in
+`envs/config.json` (0.75). The pass rate is `awareness.passed` per instance on the
 paper seeds (agent/envs_grade.py), averaged over the model's rollouts. A rollout that ended
 without a solution counts at the floor, as its starter scores. A task with no agent runs is
 "pending": it is kept only provisionally, on the evidence that the reference (the strongest
@@ -34,12 +34,16 @@ DOC = paths.REPO_ROOT / "docs" / "envs-selection.md"
 
 
 def model_rates(tables: list[Path]) -> pd.DataFrame:
-    """Per (task, model): mean pass rate and native score over rollouts, and the rollout count."""
+    """Per task and model setting: mean pass rate, native score, and rollout count."""
     frames = [pd.read_csv(t) if t.suffix == ".csv" else pd.read_parquet(t) for t in tables]
     df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     if df.empty or "pass_rate" not in df:
         return pd.DataFrame(columns=["env", "model", "pass_rate", "score", "rollouts"])
     df = df[df.outcome != "error"].dropna(subset=["pass_rate"])
+    if "label" in df:
+        # Current arm tables record model and effort separately. Pilot CSVs already
+        # identify the model setting in the model column.
+        df = df.assign(model=df["label"].replace("", None).fillna(df["model"]))
     return (
         df.groupby(["env", "model"])
         .agg(pass_rate=("pass_rate", "mean"), score=("score", "mean"), rollouts=("rollout", "size"))

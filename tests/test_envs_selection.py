@@ -73,3 +73,24 @@ def test_a_csv_arm_table_counts_like_a_parquet_one(tmp_path):
     rates = sel.model_rates([path])
     assert rates.pass_rate.round(3).tolist() == [0.65]
     assert sel.decide("t", rates, REFS, 0.75)["best_pass"] == 0.65
+
+
+def test_configuration_labels_keep_the_strongest_setting_visible(tmp_path):
+    older = arm(tmp_path, "pilot", "legacy-opus-high", [0.65])
+    current = tmp_path / "current.parquet"
+    pd.DataFrame(
+        {
+            "env": ["t", "t"],
+            "model": ["shared-model", "shared-model"],
+            "label": ["shared-model-low", "shared-model-high"],
+            "effort": ["low", "high"],
+            "rollout": [0, 0],
+            "outcome": ["submitted", "submitted"],
+            "pass_rate": [0.5, 0.9],
+            "score": [0.55, 0.92],
+        }
+    ).to_parquet(current)
+    rates = sel.model_rates([older, current])
+    result = sel.decide("t", rates, REFS, 0.75)
+    assert set(rates.model) == {"legacy-opus-high", "shared-model-low", "shared-model-high"}
+    assert (result["status"], result["best"]) == ("excluded", "shared-model-high")
