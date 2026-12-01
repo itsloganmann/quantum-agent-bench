@@ -1,155 +1,257 @@
 {
-  "metric": "Percentage of tasks passed under the frozen joint diagnosis-and-decoder-repair rule",
-  "tasks": 23,
-  "identical_tasks_for_all_shown_configurations": true,
-  "complete_configurations": 23,
-  "model_rows": [
+  "configurations": [
     {
-      "model": "GPT-5.6-Luna",
-      "settings": {
-        "low": {
-          "task_count": 23,
-          "passes": 0,
-          "pass_percent": 0.0
-        },
-        "medium": {
-          "task_count": 23,
-          "passes": 0,
-          "pass_percent": 0.0
-        },
-        "high": {
-          "task_count": 23,
-          "passes": 0,
-          "pass_percent": 0.0
-        },
-        "xhigh": {
-          "task_count": 23,
-          "passes": 1,
-          "pass_percent": 4.3
-        },
-        "max": {
-          "task_count": 23,
-          "passes": 3,
-          "pass_percent": 13.0
-        },
-        "ultra": null
-      }
+      "model": "gpt-6-astra",
+      "effort": "max",
+      "tasks": 85,
+      "passes": 59,
+      "pass_rate_percent": 69.41176470588235,
+      "interval_95_percent": [
+        53.33196721311475,
+        94.5945945945946
+      ]
     },
     {
-      "model": "GPT-5.6-Sol",
-      "settings": {
-        "low": {
-          "task_count": 23,
-          "passes": 4,
-          "pass_percent": 17.4
-        },
-        "medium": {
-          "task_count": 23,
-          "passes": 4,
-          "pass_percent": 17.4
-        },
-        "high": {
-          "task_count": 23,
-          "passes": 8,
-          "pass_percent": 34.8
-        },
-        "xhigh": {
-          "task_count": 23,
-          "passes": 7,
-          "pass_percent": 30.4
-        },
-        "max": {
-          "task_count": 23,
-          "passes": 11,
-          "pass_percent": 47.8
-        },
-        "ultra": {
-          "task_count": 23,
-          "passes": 7,
-          "pass_percent": 30.4
-        }
-      }
+      "model": "gpt-5.6-luna",
+      "effort": "low",
+      "tasks": 85,
+      "passes": 0,
+      "pass_rate_percent": 0.0,
+      "interval_95_percent": [
+        0.0,
+        0.0
+      ]
     },
     {
-      "model": "GPT-5.6-Terra",
-      "settings": {
-        "low": {
-          "task_count": 23,
-          "passes": 0,
-          "pass_percent": 0.0
-        },
-        "medium": {
-          "task_count": 23,
-          "passes": 0,
-          "pass_percent": 0.0
-        },
-        "high": {
-          "task_count": 23,
-          "passes": 1,
-          "pass_percent": 4.3
-        },
-        "xhigh": {
-          "task_count": 23,
-          "passes": 2,
-          "pass_percent": 8.7
-        },
-        "max": {
-          "task_count": 23,
-          "passes": 6,
-          "pass_percent": 26.1
-        },
-        "ultra": {
-          "task_count": 23,
-          "passes": 7,
-          "pass_percent": 30.4
-        }
-      }
+      "model": "gpt-5.6-sol",
+      "effort": "max",
+      "tasks": 85,
+      "passes": 43,
+      "pass_rate_percent": 50.588235294117645,
+      "interval_95_percent": [
+        32.98969072164948,
+        84.31372549019608
+      ]
     },
     {
-      "model": "GPT-6-Astra",
-      "settings": {
-        "low": {
-          "task_count": 23,
-          "passes": 14,
-          "pass_percent": 60.9
-        },
-        "medium": {
-          "task_count": 23,
-          "passes": 13,
-          "pass_percent": 56.5
-        },
-        "high": {
-          "task_count": 23,
-          "passes": 13,
-          "pass_percent": 56.5
-        },
-        "xhigh": {
-          "task_count": 23,
-          "passes": 10,
-          "pass_percent": 43.5
-        },
-        "max": {
-          "task_count": 23,
-          "passes": 15,
-          "pass_percent": 65.2
-        },
-        "ultra": {
-          "task_count": 23,
-          "passes": 14,
-          "pass_percent": 60.9
-        }
-      }
+      "model": "gpt-5.6-terra",
+      "effort": "max",
+      "tasks": 85,
+      "passes": 28,
+      "pass_rate_percent": 32.94117647058823,
+      "interval_95_percent": [
+        14.649293148982444,
+        70.2127659574468
+      ]
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "max",
+      "tasks": 85,
+      "passes": 4,
+      "pass_rate_percent": 4.705882352941177,
+      "interval_95_percent": [
+        0.0,
+        17.391304347826086
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "ultra",
+      "tasks": 85,
+      "passes": 49,
+      "pass_rate_percent": 57.647058823529406,
+      "interval_95_percent": [
+        38.14072164948454,
+        92.3076923076923
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "effort": "ultra",
+      "tasks": 85,
+      "passes": 36,
+      "pass_rate_percent": 42.35294117647059,
+      "interval_95_percent": [
+        25.657473009446697,
+        78.94736842105263
+      ]
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "effort": "ultra",
+      "tasks": 85,
+      "passes": 26,
+      "pass_rate_percent": 30.58823529411765,
+      "interval_95_percent": [
+        13.0,
+        68.29268292682927
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "tasks": 85,
+      "passes": 46,
+      "pass_rate_percent": 54.11764705882353,
+      "interval_95_percent": [
+        33.01725986277873,
+        96.07843137254902
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "effort": "xhigh",
+      "tasks": 85,
+      "passes": 35,
+      "pass_rate_percent": 41.17647058823529,
+      "interval_95_percent": [
+        23.6217738407699,
+        78.72340425531915
+      ]
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "effort": "xhigh",
+      "tasks": 85,
+      "passes": 12,
+      "pass_rate_percent": 14.117647058823529,
+      "interval_95_percent": [
+        3.225806451612903,
+        38.46153846153847
+      ]
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "xhigh",
+      "tasks": 85,
+      "passes": 1,
+      "pass_rate_percent": 1.1764705882352942,
+      "interval_95_percent": [
+        0.0,
+        6.779661016949152
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "tasks": 85,
+      "passes": 46,
+      "pass_rate_percent": 54.11764705882353,
+      "interval_95_percent": [
+        33.70755984367367,
+        94.44444444444444
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "tasks": 85,
+      "passes": 24,
+      "pass_rate_percent": 28.235294117647058,
+      "interval_95_percent": [
+        9.84817436661699,
+        66.66666666666666
+      ]
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "effort": "high",
+      "tasks": 85,
+      "passes": 7,
+      "pass_rate_percent": 8.235294117647058,
+      "interval_95_percent": [
+        0.0,
+        30.909090909090907
+      ]
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "tasks": 85,
+      "passes": 2,
+      "pass_rate_percent": 2.3529411764705883,
+      "interval_95_percent": [
+        0.0,
+        11.363636363636363
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "tasks": 85,
+      "passes": 43,
+      "pass_rate_percent": 50.588235294117645,
+      "interval_95_percent": [
+        27.9993006993007,
+        97.95918367346938
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "tasks": 85,
+      "passes": 17,
+      "pass_rate_percent": 20.0,
+      "interval_95_percent": [
+        4.165805785123967,
+        57.14285714285714
+      ]
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "effort": "medium",
+      "tasks": 85,
+      "passes": 1,
+      "pass_rate_percent": 1.1764705882352942,
+      "interval_95_percent": [
+        0.0,
+        6.8181818181818175
+      ]
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "tasks": 85,
+      "passes": 0,
+      "pass_rate_percent": 0.0,
+      "interval_95_percent": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "gpt-6-astra",
+      "effort": "low",
+      "tasks": 85,
+      "passes": 39,
+      "pass_rate_percent": 45.88235294117647,
+      "interval_95_percent": [
+        24.137931034482758,
+        95.74468085106383
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "effort": "low",
+      "tasks": 85,
+      "passes": 10,
+      "pass_rate_percent": 11.76470588235294,
+      "interval_95_percent": [
+        0.0,
+        42.0
+      ]
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "effort": "low",
+      "tasks": 85,
+      "passes": 1,
+      "pass_rate_percent": 1.1764705882352942,
+      "interval_95_percent": [
+        0.0,
+        7.142857142857142
+      ]
     }
-  ],
-  "settings": [
-    "low",
-    "medium",
-    "high",
-    "xhigh",
-    "max",
-    "ultra"
-  ],
-  "selected_tasks_sha256": "c5c2643ab524cabb200a4c7091be82c378275dbda611bcf1a0b7379f946178fa",
-  "population_note": "Tasks were selected adaptively during development. Incomplete configurations are excluded from this percentage comparison, not counted as failures.",
-  "not_run_note": "Not run means no complete evaluation for that model/setting; it is not zero."
+  ]
 }

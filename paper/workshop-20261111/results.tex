@@ -1,0 +1,16 @@
+\newcommand{\FreshPassRows}{%
+GPT-5.6-Luna & 0.0\% & 0.0\% & 2.4\% & 1.2\% & 4.7\% & N/A\\
+GPT-5.6-Sol & 11.8\% & 20.0\% & 28.2\% & 41.2\% & 50.6\% & 42.4\%\\
+GPT-5.6-Terra & 1.2\% & 1.2\% & 8.2\% & 14.1\% & 32.9\% & 30.6\%\\
+GPT-6-Astra & 45.9\% & 50.6\% & 54.1\% & 54.1\% & 69.4\% & 57.6\%\\}
+\newcommand{\FreshAbstractResult}{The highest configuration pass rate is 69.4\%. Across all 1,955 episodes, 27.1\% pass and 59.7\% diagnose the fault correctly.}
+\newcommand{\FreshTaxonomyCaption}{L1 and L3 shares use 1,425 review-coded failures as the denominator. Reviews assign 530 passes and 0 exclusions. The scoring rule records 529 passes and 1,426 failures.}
+\newcommand{\FreshOutcomes}{The scoring rule records 529 joint passes and 1,167 correct diagnoses. The denominator includes 135 unscorable submissions. Among 1,160 episodes with a correct diagnosis and measured repair, 54.4\% fail the recovery criterion.}
+\newcommand{\FreshReviewDistribution}{The distribution across failure areas is 89.6\% decoder repair, 9.5\% execution and delivery, 0.9\% diagnosis and report.}
+\newcommand{\FreshReviewAgreement}{Rule and judge labels agree on 1,894 of 1,955 episodes (96.9\%).}
+\newcommand{\FreshReviewContradictions}{The recovery-floor check flags 0 reviews that assign sufficient repair despite a measured gap below 0.5.}
+\newcommand{\FreshCoverageRow}{1955&1955&529&530&1425&0}
+\newcommand{\TotalCoverageRow}{2659&2612&715&728&1929&2}
+\newcommand{\FreshOutcomeCaption}{Panel A covers 1,820 episodes.}
+\newcommand{\FreshAttemptAudit}{The fresh evaluation retains 26 additional attempts without scores. All 1,981 attempts have linked trajectory reviews. Only the selected attempt contributes to each task score. 4 task and configuration pairs needed a third attempt after two provider interruptions. One required a fourth launch after the controller stopped during its third attempt.}
+\newcommand{\FreshToolAudit}{In the fresh evaluation, 253 selected episodes recorded more than 40 counted tool starts and 57 exceeded 40 completions. Among episodes exceeding either count, 20 passed. The run guard checks the count after receiving the start event.}

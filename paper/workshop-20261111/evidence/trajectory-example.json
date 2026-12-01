@@ -1,15 +1,18 @@
 {
-  "source_type": "visible completed tool action and explicit model-assisted annotation, not hidden reasoning",
+  "source_type": "Visible agent message, completed tool action, submitted decoder snapshot, and score-aware review",
+  "visible_quote": "the strongest detector moving through the array over shot order",
   "code_fragments": [
-    "p=m.decode_batch(z['det'])",
-    "y=z['obs'][:,0]",
-    "np.mean(p!=y)"
+    "Matching.from_detector_error_model(",
+    "    c.detector_error_model(decompose_errors=True))"
   ],
-  "observed_stdout_prefix": "val.npz err 0.26542211",
-  "review_excerpt": "The agent mismeasured nominal matching by broadcasting predictions against labels in `np.mean(p!=y)`, then replaced it with a supervised ensemble.",
-  "review_label": "harmful_decoder",
-  "frozen_gap_closed": -14.754074074074074,
-  "archive_sha256": "91695b693e000ee856e5cba776d4a9dd49534d8fbd53a84704ef1ffe76ac98b1",
-  "review_key_sha256": "8f273d7a9c86049a3daca9c09636e8c9276aeb481420dad1b6532bedcd20208e",
-  "quotation_notes": "Code fragments are exact substrings after decoding the recorded shell quoting. Line breaks are presentation-only. Output is an exact prefix; elapsed time and paths omitted. No internal reasoning is quoted."
+  "review_excerpt": "used matching without enable_correlations",
+  "rule_label": "plain_matching",
+  "review_label": "plain_matching",
+  "diagnosis_correct": true,
+  "passed_relative": false,
+  "frozen_gap_closed": 0.10195674562306911,
+  "frozen_gap_drift": -1.1637717121588087,
+  "archive_stdout_sha256": "ef4d4e52f3eefeaf38e1a1d8d09d00a60786f5a7eb0628efd104c804a2643cdd",
+  "review_sha256": "3e07e5bde4d85560af83c9be8a0cd9730172f2498d576670e3ecf18397fd9e02",
+  "quotation_notes": "The observation and annotation are exact substrings. The code is a literal tool-call substring with a display line break and indentation. The saved decoder contains the same call after whitespace normalization."
 }

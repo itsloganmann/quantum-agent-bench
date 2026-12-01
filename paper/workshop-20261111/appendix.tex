@@ -1,11 +1,17 @@
 \section{Extended methods and audit contract}
 \subsection{Attempt linkage and source limits}
 \label{app:provenance}
-The inventory contains one score-selected record per decoder episode, not one observation per archived attempt. Earlier or superseded attempts are retained in the private archive and are not counted again. The 704 historical rows lack attempt identifiers; readers select the last matching untagged record. All 704 archived decoder-source strings match their corresponding score rows. Report objects match in all 541 cases where one was archived; 163 lack such an object. These checks cannot distinguish historical reruns that produced identical outputs.
+Each score selects one attempt per task and configuration. The private archive retains every attempt, including interruptions. The 704 historical rows lack attempt identifiers, so linkage selects the last matching untagged record. Decoder source matches in all 704 rows. Report objects match in all 541 cases with an archived report, and 163 rows lack such an object. Identical historical reruns are indistinguishable under this linkage.
 
-Two damaged gzip archives yielded 27 complete selected records before compression errors. Their stored decoder and report fields were checked against the score rows, but the recovered data are not checksum verified. For the 56 fresh episodes, score and event hashes are verified. Failed fresh decoder subtypes use a later work-folder source snapshot that was not bound into the original attempt hashes. Accordingly, stored pass scores are authoritative, while these subtype attributions are provisional.
+Two damaged gzip archives yielded 27 complete selected records before compression errors. Verification of those records covers the recovered decoder and report fields against the score rows. The damaged archives limit checksum verification.
 
-Newer harness paths bind an attempt identifier into the score and transcript, flush the archive before atomically replacing the score table, and refuse stale derived labels. This protects single-writer crash recovery; it does not provide transactional coordination between concurrent writers. The present paper does not retrospectively assign attempt identifiers to historical records.
+The replication archives CLI standard output and standard error before parsing and preserves the normalized events. Attempt identifiers and file hashes bind each scored result to its capture. Reviews use the emitted streams, measured outcomes, and the decoder snapshot. The first 56 replication episodes use decoder snapshots retained after scoring, so source-based subtypes for these cases carry additional uncertainty.
+
+\FreshAttemptAudit{}
+
+For two tool-budget stops, the harness returned an error without a score. We preserved the original error records and available output. One attempt had saved a decoder and report. We scored both attempts with the frozen scorer, which counted the missing decoder as a failure. We ran no replacement model episodes. The original exception details and CLI exit codes are unavailable, and output after the stops could not be verified. We retain the original episode durations and separately record when scoring occurred.
+
+The reviewer processes the complete archived input in contiguous sections of at most 500,000 characters. Saved offsets and hashes verify coverage. For long trajectories, a final judgment combines every section review with the measured facts. If repeating the decoder source would exceed the CLI input limit, the synthesis uses the source evidence from the section reviews. The original stream bytes and section requests remain available in the private archive. The review covers emitted tool actions, outputs, and available reasoning summaries. The CLI capture exposes collaboration events. Child-agent actions and reasoning enter the audit only when the CLI emits them.
 
 \subsection{Ground truth and diagnostic attributes}
 The simulator plants fault scope, stationarity, mechanism, and changed physical qubits. For a reported qubit set $Q_r$ and true changed set $Q_t$, localization is
@@ -30,32 +36,40 @@ The baseline chooses nominal correlated matching for adequate models, pairwise-r
 \label{app:extended}
 \begin{table*}[t]
 \centering\small
-\caption{Coverage of all 760 trajectory reviews. Rule columns retain the measured scoring/eligibility contract; review columns retain raw transcript annotations. The 47 earlier eligibility exclusions are preserved despite annotation disagreements. Earlier task contracts differ; this is an audit inventory, not a pooled model comparison.}
+\caption{Coverage of trajectory reviews by cohort. Development includes 529 Codex episodes and four historical Claude episodes from an incomplete configuration; only complete Codex configurations enter the percentage table. Rule columns use each cohort's scoring and eligibility contract. Review columns use the saved transcript annotations. The earlier experiments retain 47 eligibility exclusions.}
 \begin{tabular}{lrrrrrr}\toprule
 Population & Episodes & Rule included & Rule pass & Review pass & Review failure & Review excluded\\\midrule
-Main evaluation &533&533&144&146&387&0\\
+Development tasks &533&533&144&146&387&0\\
 Earlier experiments &171&124&42&52&117&2\\
-Fresh-seed evaluation &56&56&13&13&43&0\\
+Fresh-seed evaluation &\FreshCoverageRow\\
 \midrule
-All recorded episodes &760&713&199&211&547&2\\\bottomrule
+All recorded episodes &\TotalCoverageRow\\\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Task pass rate on the 23 tasks selected during development. N/A indicates an unsupported setting.}
+\label{tab:development-scores}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Model & Low & Medium & High & Very high & Maximum & Ultra\\\midrule
+GPT-5.6-Luna & 0.0\% & 0.0\% & 0.0\% & 4.3\% & 13.0\% & N/A\\
+GPT-5.6-Sol & 17.4\% & 17.4\% & 34.8\% & 30.4\% & 47.8\% & 30.4\%\\
+GPT-5.6-Terra & 0.0\% & 0.0\% & 4.3\% & 8.7\% & 26.1\% & 30.4\%\\
+GPT-6-Astra & 60.9\% & 56.5\% & 56.5\% & 43.5\% & 65.2\% & 60.9\%\\
+\bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/diagnosis-repair.pdf}
-\caption{\textbf{Diagnosis and repair are separate bottlenecks.} A: 497 scored development episodes; 36 unscored episodes remain headline failures. One unscored diagnosis is correct, giving 322/533 overall. B: family rates include unscored episodes. Shared tasks/configurations make rates descriptive. Independent Parquet/inventory checks match 533 rows and 144 passes, discrepancy zero.}
-\label{fig:outcomes}
-\end{figure*}
+
 
 \subsection{Resource use and fresh-seed predictions}
+\FreshToolAudit{}
+
 The archived completed-tool-call counts cover all 533 development episodes. Among the 36 budget-exhausted episodes, 22 record 40 completed calls, four record 39, and ten record 41. The runner counts started calls for stopping and completed calls for the archived summary, so the nominal budget and final completed count are distinct. Some scored and successful episodes also approach the budget; the distribution alone cannot identify a harmful strategy or a benefit from additional calls.
 
-Before fresh evaluation, predictions anticipated localization over-reporting, a possible dwell-time association, and expensive adaptive decoding. In the 80 localized baseline cases, 71 predicted more qubits than truth, six the same number, and three fewer. Mean predicted and true set sizes were 27.875 and 15.913; mean false-positive qubits were 12.063. The full baseline had 18 scoring timeouts. All 16 distance-7 candidates timed out, compared with two of 72 distance-5 and zero of four distance-9 candidates. Distance is confounded with template and decoder path, so this is not a scaling law.
+Before fresh evaluation, predictions anticipated localization over-reporting, a possible dwell-time association, and expensive adaptive decoding. Across 92 candidates, the baseline recognizes adequacy correctly in all 92, gives the full correct diagnosis in 41, and correctly identifies the mechanism in 36. In the 80 localized baseline cases, 71 predicted more qubits than truth, six the same number, and three fewer. Mean predicted and true set sizes were 27.875 and 15.913. The mean false-positive count was 12.063 qubits. The full baseline had 18 scoring timeouts. All 16 distance-7 candidates timed out, compared with two of 72 distance-5 and zero of four distance-9 candidates. Distance varies with template and decoder path.
 
 For localized cases with an explicit trailing dwell, dwell 30 has 20 rows with mean/median localization 0.409/0.334; dwell 40 has eight with 0.649/0.632; and dwell 60 has 20 with 0.630/0.717. Longer-dwell groups exceed dwell 30, but mean and median are not monotonic across 40 and 60. The comparison remains confounded. It does not identify the causal effect of dwell.
 
-The fresh baseline's hierarchical bootstrap uses 10,000 draws with frozen seed 20261108, resampling families, templates within families, and replicates within templates. Sampled clusters retain their original member count. Intervals are descriptive because there are few families and one episode per model/configuration/candidate does not estimate model-sampling variance. Fresh model execution is separately availability selected and sparse; its 13/56 relative passes must not be compared as a matched rate with the fully evaluated baseline.
+The hierarchical bootstrap uses 10,000 draws with frozen seed 20261108, resampling families, templates within families, and replicates within templates. Sampled clusters retain their original member count. Intervals are descriptive because there are few families. One episode per configuration and candidate leaves model-sampling variance unmeasured.
 
 \subsection{Rule--judge disagreement}
 The seven current development disagreements are shown below. Four assignments imply sufficient repair despite a measured recovery below 0.5. We preserve the original judgments and measured outcomes rather than silently reconciling them.
@@ -74,12 +88,12 @@ Under-adapted & Passed$^\dagger$ & 1\\\bottomrule
 \end{tabular}
 \end{table}
 
-Across all cohorts there are 60 disagreements. Forty-seven arise from an earlier environmental eligibility policy: a required-module import error excludes the episode even if the agent later recovers. All 47 traces contain that error, while the judge assigns 10 passes, 30 plain-fitted, three nominal-unchanged, two diagnosis-failure, one harmful, and one broken-decoder label. This is a retained historical eligibility dispute, not 47 newly established model capability failures. The remaining disagreements and current score contradictions prevent treating raw agreement as independent annotation accuracy.
+Forty-seven disagreements in the earlier experiments arise from an environmental eligibility policy. A required-module import error excludes the episode even if the agent later recovers. All 47 traces contain that error. The judge assigns 10 passes, 30 plain-fitted, three nominal-unchanged, two diagnosis-failure, one harmful, and one broken-decoder label.
 
 \section{Literature boundary and reproducibility}
 \label{app:artifacts}
 The source-by-source novelty matrix covers adaptive QEC, learned decoding/control, quantum-code benchmarks, scientific agents, and trajectory/judge evaluation. The contribution remains the joint diagnosis-and-repair contract and audited corpus, not a new decoder or a universal first. The online SSI environment already tasks agents with surface-code decoder development: \url{https://openssi.dev/ssi-index/environments/surface-code-decoding/} (verified project artifact, not a paper). The main text cites the relevant primary papers; the source bundle records the detailed overlap and search queries.
 
-All 20 bibliography entries were verified through primary records, actual paper PDFs, and DOI metadata. Journal publication records govern the journal citations; arXiv citations retain their preprint years. The bibliography does not invent a venue for a preprint. A source-by-source novelty matrix and search record accompany the source. Targeted retrieval through 11 November 2026 does not prove exhaustive novelty or a universal priority claim.
+We checked all 30 bibliography entries against primary records. Journal entries use publisher metadata. Preprints use arXiv dates and identifiers. The source bundle records the search through 26 November 2026 and describes how each cited work relates to the benchmark.
 
-The public aggregate inputs reproduce the paper figures without private trajectories. The source bundle includes the exact plotting input, pinned plotting versions, reference verification records, upstream style provenance, and a hash manifest. Private identifiers, raw traces, and downloaded third-party paper PDFs are excluded. The official ICML 2026 style is used in preprint mode, with no submission or acceptance claim. The circulation version has four main-text pages; references and this appendix are outside that count. Individual workshops may require a different template, page track, or anonymized submission.
+The source bundle includes aggregate plotting inputs, pinned package versions, reference checks, style provenance, and file hashes. The paper uses the official ICML 2026 preprint style. Its four main-text pages exclude references and the appendix. Workshops may require a different template or anonymized submission.

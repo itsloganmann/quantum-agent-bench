@@ -1,0 +1,79 @@
+{
+  "verified_utc": "2026-11-18T23:11:52.812428+00:00",
+  "frontierchallenge": {
+    "title": "FrontierChallenge: Evaluating Scientific Workflow Completion",
+    "authors": [
+      "Liangcai Su",
+      "Zhaopeng Feng",
+      "Zhuo Chen",
+      "Zhen Zhang",
+      "Xiang Lin",
+      "Ruilin Li",
+      "Handuo Zhang",
+      "Ning Wang",
+      "Kailong Wen",
+      "Yueqi Guo",
+      "Feng Xing",
+      "Yiling Guo",
+      "Brian Wang",
+      "Chenxiong Qian",
+      "Simon Shaolei Du",
+      "Lidong Bing",
+      "Xinyu Wang"
+    ],
+    "year": 2026,
+    "arxiv_id": "2608.24979",
+    "primary_url": "https://arxiv.org/abs/2608.24979",
+    "verified_pdf_version": "2608.24979v2",
+    "doi": "10.48550/arXiv.2608.24979",
+    "pdf": {
+      "url": "https://arxiv.org/pdf/2608.24979v2",
+      "bytes": 5897959,
+      "sha256": "4f8f548fc177c1c920b9eb096225216dc9d968adecd155aaf1dd1d4c32ce4948"
+    },
+    "doi_record": {
+      "url": "https://api.datacite.org/dois/10.48550/arXiv.2608.24979",
+      "bytes": 15242,
+      "sha256": "8677a47f2eb9e34128e4c0d413c18c927a8a0b9230cb0be8d2fa056540b7cd3b"
+    },
+    "metadata_title_authors_year_match_pdf": true,
+    "pdf_byline": "Apodex Team; individual authors listed in Appendix A",
+    "verified_locators": [
+      "Sections 3 and 4.2 for completion scoring",
+      "Section 4.6 for trajectory analysis",
+      "Appendix A for individual authors"
+    ],
+    "claim_supported": "Grades completion of scientific artifact bundles and analyzes incomplete trajectories."
+  },
+  "screened_without_bibliography_entry": {
+    "agcot": {
+      "title": "AG-CoT: Verified Algorithmic Traces for LLM Program Synthesis on Clifford Circuits",
+      "authors": [
+        "Lu Wei",
+        "Yufeng Wang",
+        "Chenfeng Cao",
+        "Lu Pang",
+        "Haibin Ling"
+      ],
+      "year": 2026,
+      "arxiv_id": "2609.33192",
+      "primary_url": "https://arxiv.org/abs/2609.33192",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2609.33192v1",
+        "bytes": 776523,
+        "sha256": "1425d9f6e0273d393eb44da4917dda1069b040f61a6e15927a4f6200c1b4aa7c"
+      },
+      "reason": "Verified Clifford-circuit synthesis. Circuit-synthesis precedent is already represented by StabilizerBench."
+    }
+  },
+  "searches": [
+    "site:arxiv.org quantum decoder agents benchmark 2026",
+    "Evaluating Verified Autonomy in Quantum Engineering",
+    "site:arxiv.org quantum error correction drift benchmark language",
+    "site:arxiv.org quantum error correction language model benchmark -Harbor",
+    "site:arxiv.org scientific agents quantum benchmark -Harbor",
+    "site:arxiv.org decoder drift diagnosis benchmark"
+  ],
+  "search_scope": "Targeted indexed primary-source search. The record supports the stated overlap and makes no global priority claim.",
+  "third_party_pdf_distribution": "Downloaded PDFs and raw metadata remain in build/reference-checks-20261118 and are excluded from the distributable bundle."
+}

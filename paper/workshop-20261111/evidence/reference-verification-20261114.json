@@ -1,0 +1,31 @@
+{
+  "verified_utc": "2026-11-14T17:16:39.136866+00:00",
+  "harbor": {
+    "title": "Evaluating Verified Autonomy in Quantum Engineering",
+    "authors": [
+      "Naixu Guo",
+      "Changhao Li",
+      "Siyu Cheng",
+      "Qicheng Tang",
+      "Binzhao Luo",
+      "Bikun Li",
+      "Yuxuan Du",
+      "Shihao Ru",
+      "Jiaqi Cai"
+    ],
+    "year": 2026,
+    "arxiv_id": "2609.17439",
+    "primary_url": "https://arxiv.org/abs/2609.17439",
+    "pdf_url": "https://arxiv.org/pdf/2609.17439",
+    "doi": "10.48550/arxiv.2609.17439",
+    "doi_record": "https://api.datacite.org/dois/10.48550/arXiv.2609.17439",
+    "doi_and_pdf_metadata_match": true,
+    "pdf_bytes": 10213999,
+    "pdf_sha256": "c3fd95d95167456f6722cf44fd154fd7da8e9f7fd005b727df1d39dac5897317",
+    "verified_locators": [
+      "Figure 1(b)",
+      "Section II.1",
+      "Section II.4"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-11T02:41:42.380535+00:00",
+  "checked_utc": "2026-12-01T00:15:41.057075+00:00",
   "status": "verified",
   "pdf_pages": 8,
   "main_text_pages": 4,
@@ -11,8 +11,8 @@
     7,
     8
   ],
-  "pdf_sha256": "4760427db3eec4e53dd9b2d9e0286ca6a2b57714c770b598401e53431f68b972",
-  "pdf_bytes": 270409,
+  "pdf_sha256": "0c5d24017dfbb71e2735ca0d0a51d68b34f4769e7f9d0f6019d037d27f6afb29",
+  "pdf_bytes": 264594,
   "authors": [
     "Logan Mann",
     "Pranav Reddy"
@@ -22,89 +22,57 @@
     "loganmann@ucsb.edu",
     "preddy@ucsb.edu"
   ],
+  "latex_engine": "pdfTeX",
   "official_style_files_unmodified": true,
   "all_fonts_embedded": true,
   "text_extractable": true,
   "page_geometry": [
     {
       "page": 1,
-      "characters": 3518,
-      "characters_outside_page": 0
+      "words": 576,
+      "words_outside_page": 0
     },
     {
       "page": 2,
-      "characters": 4100,
-      "characters_outside_page": 0
+      "words": 719,
+      "words_outside_page": 0
     },
     {
       "page": 3,
-      "characters": 3273,
-      "characters_outside_page": 0
+      "words": 464,
+      "words_outside_page": 0
     },
     {
       "page": 4,
-      "characters": 4273,
-      "characters_outside_page": 0
+      "words": 505,
+      "words_outside_page": 0
     },
     {
       "page": 5,
-      "characters": 3181,
-      "characters_outside_page": 0
+      "words": 758,
+      "words_outside_page": 0
     },
     {
       "page": 6,
-      "characters": 4503,
-      "characters_outside_page": 0
+      "words": 817,
+      "words_outside_page": 0
     },
     {
       "page": 7,
-      "characters": 3257,
-      "characters_outside_page": 0
+      "words": 733,
+      "words_outside_page": 0
     },
     {
       "page": 8,
-      "characters": 2069,
-      "characters_outside_page": 0
+      "words": 205,
+      "words_outside_page": 0
     }
   ],
-  "latex_warnings": 0,
-  "visually_inspected_final_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-  ],
-  "real_paper_references_verified": 20,
-  "bib_unchanged_from_verified_previous_edition": true,
-  "complete_model_configurations": 23,
-  "identical_tasks": 23,
-  "model_score_table_independently_approved": true,
-  "mece_failure_labels": 8,
-  "reviewed_episodes": 760,
-  "main_reviewed_episodes": 533,
-  "main_review_coded_failures": 387,
-  "quote_source_verified": true,
-  "public_quote_sha256": "8bcc8b61269b2765a7053242acdfe77363148fc289c7eac4b83aad26944a7e2a",
-  "pattern_secret_hits": 0,
-  "exact_secret_hits": 0,
-  "private_path_hits": 0,
-  "tests": {
-    "focused_pytest": "29 passed",
-    "ruff": "passed",
-    "bash_syntax": "passed",
-    "grid_output_smoke": "passed"
-  },
-  "independent_reviews": {
-    "atlas_code_review": "approved",
-    "atlas_python_review": "approved including numeric table"
-  },
-  "plotting_versions": {
-    "matplotlib": "3.11.2",
-    "numpy": "2.5.4"
-  },
-  "no_new_model_runs": true
+  "visual_review_all_pages": true,
+  "all_citations_resolved": true,
+  "references_with_verified_primary_records": 30,
+  "scored_evaluations": 1955,
+  "linked_attempt_reviews": 1981,
+  "frozen_results_sha256": "32531e20647cfa6d261f87216fe9084eff40bd00992b44567ccfb93da7e6005f",
+  "figure_placement": "All three analysis figures in the four main pages."
 }

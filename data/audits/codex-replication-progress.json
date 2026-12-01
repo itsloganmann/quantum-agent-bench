@@ -1,25 +1,25 @@
 {
-  "status": "in_progress",
-  "checked_utc": "2026-11-30T20:51:16.244039+00:00",
+  "status": "complete",
+  "checked_utc": "2026-12-01T00:11:12.373450+00:00",
   "configurations": 23,
   "eligible_tasks": 85,
   "planned_evaluations": 1955,
-  "completed_evaluations": 1951,
-  "remaining_evaluations": 4,
+  "completed_evaluations": 1955,
+  "remaining_evaluations": 0,
   "completed_attempts_awaiting_trajectory_review": 0,
-  "selected_trajectories_verified": 1951,
-  "source_results_sha256": "c09a1cd11e2aeb7ce181945f34a449cb111a2712e8d4d1363e84eaaa5df5af23",
+  "selected_trajectories_verified": 1955,
+  "source_results_sha256": "32531e20647cfa6d261f87216fe9084eff40bd00992b44567ccfb93da7e6005f",
   "task_scoring_contract_unchanged": true,
   "capture_scope": "All archived Codex output; unexposed internal reasoning is unavailable. Output after the tool-budget stop could not be verified for two attempts.",
-  "results_scope": "Progress only. Final pass percentages and the revised paper require the complete matched study.",
+  "results_scope": "Complete matched study. See the workshop paper and the model pass rates.",
   "capture_limitations": [
     {
-      "attempt_id": "7eca176a47b64b479af4ef685c0b5869",
       "note": "One tool-budget stop raised a harness error before scoring. All captured bytes were reviewed; an uncaptured post-stop tail cannot be ruled out. The preserved absent submission was scored as a failure without rerunning the model."
     },
     {
-      "attempt_id": "39855f37b499425ab907ee4e4c80e8ca",
       "note": "A tool-budget stop ended with a harness error and no saved score. The preserved decoder and report were scored with the frozen scorer, without rerunning the model. Output after the stop could not be verified."
     }
-  ]
+  ],
+  "archived_attempts_with_linked_reviews": 1981,
+  "interrupted_attempts": 26
 }

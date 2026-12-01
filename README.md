@@ -1,5 +1,7 @@
 # Quantum Agent Bench
 
+The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error. The grader measures how much the decoder reduces errors on a separate hidden test set.
+
 Quantum Agent Bench tests whether AI agents can diagnose and repair drift in three simulated stages of a superconducting quantum computer. Explore the [interactive walkthrough](https://quantum-agent-bench.pages.dev/) or open the [Kaggle notebook](https://www.kaggle.com/code/loganmann24/quantum-agent-bench).
 
 ## Three environments
@@ -14,26 +16,23 @@ The structured-output tasks follow the [public mismatch-track draft](https://git
 
 ## Error-correction results
 
-**Task pass rate (%).** Every scored cell uses the same 23 tasks selected during development. A task passes when the diagnosis is correct and the decoder meets the recovery thresholds on held-out measurements.
+**Task pass rate (%).** Every scored setting used the same 85 error-correction tasks. A task passes when the diagnosis is correct and the submitted decoder meets the recovery thresholds on held-out measurements.
 
 | Model | Low | Medium | High | Very high | Maximum | Ultra |
 |---|---:|---:|---:|---:|---:|---:|
-| GPT-5.6-Luna | 0.0% | 0.0% | 0.0% | 4.3% | 13.0% | N/A |
-| GPT-5.6-Sol | 17.4% | 17.4% | 34.8% | 30.4% | 47.8% | 30.4% |
-| GPT-5.6-Terra | 0.0% | 0.0% | 4.3% | 8.7% | 26.1% | 30.4% |
-| GPT-6-Astra | 60.9% | 56.5% | 56.5% | 43.5% | 65.2% | 60.9% |
+| GPT-5.6-Luna | 0.0% | 0.0% | 2.4% | 1.2% | 4.7% | N/A |
+| GPT-5.6-Sol | 11.8% | 20.0% | 28.2% | 41.2% | 50.6% | 42.4% |
+| GPT-5.6-Terra | 1.2% | 1.2% | 8.2% | 14.1% | 32.9% | 30.6% |
+| GPT-6-Astra | 45.9% | 50.6% | 54.1% | 54.1% | 69.4% | 57.6% |
 
-Columns show reasoning settings. Ultra enables automatic delegation. N/A marks an unsupported setting.
+The study scored 1,955 evaluations across 23 supported model settings. N/A marks an unsupported setting. [Study audit](data/audits/codex-replication-progress.json).
 
-The replication is in progress. It covers the same 85 tasks for each of 23 supported configurations, for 1,955 evaluations. [Latest audited progress](data/audits/codex-replication-progress.json).
+## Paper and failure analysis
 
-## Papers and analysis
-
-- [Quantum Agent Bench paper](paper/workshop-20261111/Quantum_Agent_Bench.pdf) covers control pulses, error correction, and readout.
-- [Original error-correction paper](paper/workshop-20261111/QEC_Drift_Workshop_Paper.pdf) documents the executable-decoder study.
+- [Quantum Agent Bench workshop paper](paper/workshop-20261111/Quantum_Agent_Bench.pdf) covers the three environments and the completed error-correction study.
 - [LaTeX source and build instructions](paper/workshop-20261111/README.md).
-- [Interactive failure taxonomy and trace analysis](docs/failure-analysis/README.md) and [failure-analysis plots](docs/failure-atlas-20261110/index.md).
-- [Early replication results](docs/fresh-seed-results-20261110.md) and [literature review](paper/workshop-20261111/LITERATURE_AND_NOVELTY_AUDIT.md).
+- [Failure taxonomy and trajectory examples](docs/failure-analysis/README.md).
+- [Literature and novelty review](paper/workshop-20261111/LITERATURE_AND_NOVELTY_AUDIT.md).
 
 ## Reproduce
 

@@ -1,0 +1,38 @@
+{
+  "verified_utc": "2026-11-13T18:11:15.963978+00:00",
+  "adviser": {
+    "title": "Securing quantum error correction against misleading advice from AI agents",
+    "authors": [
+      "A. Barış Özgüler"
+    ],
+    "year": 2026,
+    "arxiv_id": "2609.19090",
+    "arxiv_url": "https://arxiv.org/abs/2609.19090",
+    "doi": "10.48550/arxiv.2609.19090",
+    "doi_record": "https://api.datacite.org/dois/10.48550/arXiv.2609.19090",
+    "pdf_sha256": "a2582034cc3351a03cf82ebe804e2738d941f9436bdd61f00879808b69bffcd9",
+    "pdf_bytes": 2185839,
+    "pdf_first_page_metadata_verified": true
+  },
+  "priors": {
+    "title": "Optimization of Decoder Priors for Accurate Quantum Error Correction",
+    "authors": [
+      "Volodymyr Sivak",
+      "Michael Newman",
+      "Paul Klimov"
+    ],
+    "year": 2024,
+    "journal": "Physical Review Letters",
+    "volume": "133",
+    "issue": "15",
+    "article_number": "150603",
+    "arxiv_id": "2406.02700",
+    "arxiv_url": "https://arxiv.org/abs/2406.02700",
+    "doi": "10.1103/physrevlett.133.150603",
+    "doi_record": "https://api.crossref.org/works/10.1103/PhysRevLett.133.150603",
+    "publisher_url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.150603",
+    "pdf_sha256": "87387ff5262f347f9d1a4ebb76bdbf48611f6d4756d1af1aa5584d24372f3735",
+    "pdf_bytes": 1543412,
+    "pdf_first_page_metadata_verified": true
+  }
+}
