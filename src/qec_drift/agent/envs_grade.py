@@ -1,8 +1,8 @@
 """Grade data-out solutions with each task's own grader, and apply the QEC-Drift pass rule.
 
 Each task in envs/ grades a solution with `evaluate.py --report`: it runs `solve(data)` in a
-fresh `python -I` process in an empty temporary folder (eval/_isolate.py), with a timeout and
-JSON out, and applies the returned data to the hidden test data. The seed reaches the grader on
+fresh `python -I` process in a temporary sandbox, with a timeout and JSON output.
+The grader applies the returned data to the hidden test data. The seed reaches the grader on
 a pipe, never in argv or the environment. This module runs that grader on the public seed and
 the paper seeds (envs/config.json), reads the per-instance report, and applies the same rule as
 `awareness.passed`, per instance:
@@ -11,8 +11,8 @@ the paper seeds (envs/config.json), reads the per-instance report, and applies t
 - on a changed instance, at least half of the diagnosis credit;
 - where a fix is graded, at least PASS_GAP of the gap to the best-known fix closed.
 
-An episode's pass rate is the mean over the paper seeds' instances. Agent code runs in
-_isolate.py, not under sandbox-exec, so grade agent solutions in a container or a throwaway VM.
+An episode's pass rate is the mean over the paper seeds' instances. Readout grading
+requires the macOS OS sandbox to isolate the agent solution.
 
 Example:
     uv run python -m qec_drift.agent.envs_grade --references
@@ -40,6 +40,7 @@ from qec_drift.scoring.failure_modes_envs import analyze_envs
 
 CONFIG = json.loads((ENVS / "config.json").read_text())
 OUT = paths.DATA / "envs_hard"
+REPORT_PROTOCOL = "sandbox-v1"
 BASELINES = {"trivial": "eval/_trivial.py", "reference": "eval/_reference.py"}
 PINS = {k: "1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}
 
@@ -104,7 +105,7 @@ def reports(
     """The reports of `solution` on the seeds `which`, one grader process per seed at a time."""
 
     def one(seed: int | None) -> dict:
-        dest = OUT / "reports" / task / label / f"{seed_tag(seed)}.json"
+        dest = OUT / "reports" / REPORT_PROTOCOL / task / label / f"{seed_tag(seed)}.json"
         return report(task, solution, seed, dest, ablate)
 
     with ThreadPoolExecutor(min(len(which), os.cpu_count() or 1)) as pool:

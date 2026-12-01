@@ -272,10 +272,15 @@ def run_arm(args: argparse.Namespace, backend: cc.Backend | None = None) -> pd.D
     cc.EPISODE_TAG = args.arm  # the state directories' prefix: two arms never share one
     backend.check()
     envs = [e for e in args.envs.split(",") if e] or list(envs_kit.TASKS)
-    args.out.mkdir(parents=True, exist_ok=True)
-    kits = build_kits(args.out, envs)
     table = args.out / f"{args.arm}.parquet"
     rows = pd.read_parquet(table).to_dict("records") if table.exists() else []
+    setting = (args.model, args.effort, label_of(args), backend.name, TIER)
+    if any(
+        (r["model"], r["effort"], r["label"], r["scaffold"], r["tier"]) != setting for r in rows
+    ):
+        raise ValueError(f"Arm {args.arm!r} contains a different run setting. Use a new arm.")
+    args.out.mkdir(parents=True, exist_ok=True)
+    kits = build_kits(args.out, envs)
     done = {(r["env"], r["rollout"]) for r in rows if r["outcome"] != "error"}
     jobs = [(e, k) for k in range(args.rollouts) for e in envs if (e, k) not in done]
     traj_path = paths.trajectories_dir() / args.out.name / f"envs_{args.arm}.jsonl.gz"

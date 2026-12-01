@@ -4,6 +4,7 @@ the task's own grader scores it, and the pass rule and failure modes read the re
 from __future__ import annotations
 
 import dataclasses
+import importlib.util
 import json
 import pickle
 
@@ -77,11 +78,16 @@ def test_episode_saves_the_solution_and_a_row(tmp_path, monkeypatch, kits):
     assert pd.read_parquet(tmp_path / "out" / "fake_arm.parquet").attempt_id.notna().all()
     again = er.run_arm(args, backend=fake_backend(tmp_path, seen := {}))
     assert seen == {} and len(again) == 1  # a submitted rollout is not run twice
+    with pytest.raises(ValueError, match="different run setting"):
+        er.run_arm(
+            er.parse_args([*argv, "--out", str(args.out), "--effort", "high"]),
+            backend=fake_backend(tmp_path, {}),
+        )
     monkeypatch.setattr(eg, "OUT", tmp_path / "graded")
     monkeypatch.setattr(eg, "seeds", lambda: [None, eg.CONFIG["paper_seeds"][0]])
     graded = eg.grade_arm(tmp_path / "out" / "fake_arm.parquet")
     assert graded.pass_rate.iloc[0] == pytest.approx(0.5)  # the starter: every control only
-    assert len(list((tmp_path / "graded" / "reports" / TASK).iterdir())) == 1
+    assert len(list((tmp_path / "graded" / "reports" / eg.REPORT_PROTOCOL / TASK).iterdir())) == 1
     modes = pd.read_parquet(tmp_path / "out" / "fake_arm_failure_modes.parquet")
     assert modes.leaf.tolist() == ["never_changed"]
 
@@ -116,7 +122,7 @@ def test_the_starter_scores_the_floor_on_the_public_seed(tmp_path, monkeypatch):
     assert all(r["passed"] for r in controls) and not any(
         r["passed"] for r in rows if r["truth_changed"]
     )
-    assert (tmp_path / "reports" / TASK / "starter" / "public.json").exists()
+    assert (tmp_path / "reports" / eg.REPORT_PROTOCOL / TASK / "starter" / "public.json").exists()
 
 
 @pytest.mark.parametrize(
@@ -158,3 +164,57 @@ def test_a_rollout_without_a_solution_is_kept_not_rerun(tmp_path, monkeypatch, k
     assert er.run_arm(args, backend=idle).outcome.tolist() == ["no_solution"]
     never = dataclasses.replace(base, run=lambda *a, **k: pytest.fail("a kept rollout ran again"))
     assert er.run_arm(args, backend=never).outcome.tolist() == ["no_solution"]
+
+
+@pytest.fixture
+def solver_isolation():
+    path = kit.ENVS / TASK / "eval" / "_isolate.py"
+    spec = importlib.util.spec_from_file_location("readout_isolation_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_readout_grader_requires_an_os_sandbox(solver_isolation, tmp_path, monkeypatch):
+    monkeypatch.setattr(solver_isolation, "SANDBOX", tmp_path / "missing-sandbox")
+    with pytest.raises(RuntimeError, match="requires the macOS sandbox"):
+        solver_isolation.run_solver(tmp_path / "solver.py", {}, timeout_s=10)
+
+
+def test_readout_solver_sees_one_input_in_its_sandbox(solver_isolation, tmp_path):
+    fixture = tmp_path / "grader-only.txt"
+    fixture.write_text("private fixture")
+    solution = tmp_path / "solution.py"
+    solution.write_text(f"""
+import socket
+from pathlib import Path
+
+def solve(data):
+    try:
+        Path({str(fixture)!r}).read_text()
+    except PermissionError:
+        pass
+    else:
+        raise AssertionError("grader file was readable")
+    with socket.socket() as sock:
+        try:
+            sock.bind(("127.0.0.1", 0))
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("network access was available")
+    return {{"x": data["x"]}}
+""")
+    ok, result, _ = solver_isolation.run_solver(solution, {"x": [1, 2]}, timeout_s=10)
+    assert ok, result
+    assert result == {"x": [1, 2]}
+
+
+def test_readout_grader_rejects_symlink_solution(solver_isolation, tmp_path):
+    original = tmp_path / "original.py"
+    original.write_text("def solve(data): return {}")
+    solution = tmp_path / "solution.py"
+    solution.symlink_to(original)
+    ok, result, _ = solver_isolation.run_solver(solution, {}, timeout_s=10)
+    assert not ok
+    assert result == "invalid solution file"

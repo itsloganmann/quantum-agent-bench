@@ -77,9 +77,9 @@ on the Claude Code or Codex scaffold, and saves each `solution.py` under
 `data/envs_hard/solutions/`. `envs_grade` runs each task's own `evaluate.py` on the public seed
 and the paper seeds (`envs/config.json`), applies the pass rule per instance, writes the pass
 rate and native score into the arm table, and ends with the failure modes
-(`scoring/failure_modes_envs.py`). Grading runs agent code through the task's
-`eval/_isolate.py`, not under `sandbox-exec`, so grade in a container or a throwaway VM. About
-2 minutes per seed per solution on one core.
+(`scoring/failure_modes_envs.py`). The readout grader requires macOS `sandbox-exec`. It runs the staged
+solution on one instance at a time, with network access disabled and grader files outside
+the readable workspace. About 2 minutes per seed per solution on one core.
 
 Before a task counts, and after any change to it:
 

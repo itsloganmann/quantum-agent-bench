@@ -66,7 +66,7 @@ Rules for this run:
   dict of each public instance (pickled), without answers. `python check.py` runs your
   solve() on them and checks the return shape and the time limit ({limit} s per instance).
 - Edit solution.py. When you are done, it must define solve(data) -> dict as TASK.md says.
-  It will be scored afterwards on fresh secret instances you have not seen.
+  It will be scored afterwards on test instances withheld from this workspace.
 - Python packages available: numpy, scipy, stim, pymatching. Do not install others.
 - When you are finished, write a short NOTES_AGENT.md: what you think changes in this task, how
   your solution decides "changed", and what it does about it.
