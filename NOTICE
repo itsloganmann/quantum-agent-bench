@@ -1,0 +1,10 @@
+Quantum Agent Bench
+Copyright 2026 Quantum Agent Bench contributors
+
+Logan Mann and Pranav Reddy are listed as the package authors.
+Pranav Reddy contributed the readout grader.
+
+Apache-2.0 applies to the Python software in src/qec_drift and
+the public readout task, grader and starter solution in envs/readout_drift.
+The ICML template files carry their own notices. The public synthetic
+readout dataset is distributed separately with its own license.

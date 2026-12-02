@@ -1,6 +1,6 @@
 [project]
 name = "qec-drift"
-version = "0.2.0"
+version = "0.3.0"
 description = "QEC-Drift: can an AI agent tell when a quantum chip's noise model is wrong, say what broke, and fix the error correction? Agents write decoders under controlled mismatch and drift; Stim and PyMatching grade them."
 readme = "README.md"
 authors = [
@@ -8,6 +8,7 @@ authors = [
     { name = "Pranav Reddy" },
 ]
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.0",
@@ -39,5 +40,28 @@ markers = ["slow: needs a model or network"]
 filterwarnings = ["ignore::SyntaxWarning"]
 
 [build-system]
-requires = ["uv_build>=0.10.12,<0.11.0"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.33,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qec_drift"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"envs/readout_drift/TASK.md" = "qec_drift/readout_drift/TASK.md"
+"envs/readout_drift/evaluate.py" = "qec_drift/readout_drift/evaluate.py"
+"envs/readout_drift/eval/_isolate.py" = "qec_drift/readout_drift/eval/_isolate.py"
+"envs/readout_drift/eval/harness.py" = "qec_drift/readout_drift/eval/harness.py"
+"envs/readout_drift/eval/rubric.py" = "qec_drift/readout_drift/eval/rubric.py"
+"envs/readout_drift/sandbox/solution.py" = "qec_drift/readout_drift/sandbox/solution.py"
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/qec_drift",
+    "docs/readout-release.md",
+    "envs/readout_drift/TASK.md",
+    "envs/readout_drift/evaluate.py",
+    "envs/readout_drift/eval/_isolate.py",
+    "envs/readout_drift/eval/harness.py",
+    "envs/readout_drift/eval/rubric.py",
+    "envs/readout_drift/sandbox/solution.py",
+]

@@ -38,6 +38,8 @@ The study scored 1,955 evaluations across 23 supported model settings. N/A marks
 
 ## Reproduce
 
+[Install the readout grader and replay the eight public cases](https://github.com/itsloganmann/quantum-agent-bench/blob/main/docs/readout-release.md).
+
 ```sh
 uv sync --all-groups
 uv run pytest -m "not slow"
