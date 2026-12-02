@@ -16,10 +16,16 @@ These rules bind every human and agent contribution.
    the exact API response under `trajectories/<output folder>/decoder_<arm>.jsonl.gz` and ends
    with `scoring.failure_modes_decoder.analyze_decoder`. The adapter reads behaviour first
    (`agree_nominal_plain`, `agree_nominal_corr`) and source second.
+   For each scored trajectory, start with the final grader record. Review every check
+   that failed or lost credit. Trace backwards to the last relevant recorded step and
+   cite the submitted decision that accounts for the result. Show both in the failure
+   analysis. State when the available record cannot establish a link.
 6. The agent never sees test labels. Scoring runs in a throwaway copy of the agent folder inside
    the sandbox; the harness never follows a link the agent left.
 7. Every source file stays under 600 physical lines. Split before you reach the cap.
 8. Prose uses short plain sentences. No em dashes. No emoji. Simplified Technical English.
+   Use task for a benchmark instance, rollout for a model attempt, and score for a
+   graded result. Use batch score when one rollout is scored on several test batches.
 9. Commits carry no AI co-author or "generated with" lines. Attribute humans only.
 10. Python runs through `uv run`. Do not `pip install` into the environment.
 11. Secrets stay in the environment. Never write an API key or token into the repo or a log.
