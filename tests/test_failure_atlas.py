@@ -8,6 +8,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from failure_atlas import aggregate, build, summarize  # noqa: E402
 from failure_atlas_inputs import facts  # noqa: E402
+from failure_report import add_check_evidence, digest  # noqa: E402
+from failure_trace_links import check, diagnosis_checks  # noqa: E402
 
 
 def row(rid, label, key=None, diagnosis=True):
@@ -153,3 +155,55 @@ def test_judge_repair_claim_must_clear_each_measured_floor():
     result = summarize(rows, reviews)
     assert result["judge_repair_floor_contradictions"] == 2
     assert result["passes"] == 1
+
+
+def test_moving_fault_separates_scope_time_and_localization():
+    score = {
+        "diagnosis": {
+            "diagnosis_correct": False,
+            "truth_scope": "moving",
+            "truth_stationary": False,
+            "localization": 0.4999,
+        },
+        "parsed_report": {"report_scope": "local", "report_stationary": True},
+    }
+    checks = diagnosis_checks(score)
+    assert [c["id"] for c in checks] == [
+        "diagnosis_scope",
+        "diagnosis_time",
+        "diagnosis_localization",
+    ]
+    assert "0.4999" in checks[-1]["result"]
+    score["parsed_report"]["report_stationary"] = False
+    assert [c["id"] for c in diagnosis_checks(score)] == ["diagnosis_localization"]
+
+
+def test_detailed_diagnosis_keeps_prior_repair_review(tmp_path):
+    import json
+
+    checks = [
+        check("diagnosis", "Fault diagnosis", "Failed."),
+        check("repair", "Repair", "Failed."),
+    ]
+    repair = {
+        "explanation": "The submission used matching.",
+        "last_relevant": None,
+        "terminal_decision": {"position": 1, "quote": "matching"},
+    }
+    sidecar = tmp_path / "check-links.json"
+    sidecar.write_text(
+        json.dumps(
+            {
+                "source_sha256": "capture",
+                "checks_sha256": digest(json.dumps(checks, sort_keys=True).encode()),
+                "links": {"diagnosis": repair, "repair": repair},
+            }
+        )
+    )
+    report = {"checks": checks}
+    detail = check("diagnosis", "Fault scope", "Required moving.", "diagnosis_scope")
+    events = iter([(1, "Submitted artifact", "matching"), (2, "Agent message", "report.json")])
+    add_check_evidence(report, events, "capture", sidecar, [detail])
+    assert report["checks"] == [detail, checks[1]]
+    assert list(report["decision_links"]) == ["repair"]
+    assert report["trace"]["diagnosis_scope"][0]["position"] == 2

@@ -24,6 +24,78 @@ def metric(value, label: str) -> str:
     return f"{label} {value:.3f}." if value is not None else ""
 
 
+def diagnosis_checks(score: dict) -> list[dict]:
+    diagnosis = score.get("diagnosis") or {}
+    report = score.get("parsed_report")
+    if diagnosis.get("diagnosis_correct") is not False or not isinstance(report, dict):
+        return []
+
+    scope = diagnosis["truth_scope"]
+    reported_scope = report["report_scope"]
+    stationary = diagnosis["truth_stationary"]
+    reported_stationary = report["report_stationary"]
+    time_ok = reported_stationary == stationary
+    moving = scope == "moving"
+    scope_ok = reported_scope == scope or (moving and reported_scope == "local" and time_ok)
+    overlap = diagnosis["localization"]
+    local_ok = scope not in {"local", "moving"} or (overlap is not None and overlap >= 0.5)
+
+    checks = []
+    if not scope_ok:
+        detail = f"Submitted {reported_scope or 'no valid scope'}. Required {scope}."
+        if moving:
+            detail += " A local report also qualifies if it identifies the change over time."
+        checks.append(
+            check(
+                "diagnosis",
+                "Fault scope",
+                detail,
+                "diagnosis_scope",
+            )
+        )
+    if not time_ok:
+        checks.append(
+            check(
+                "diagnosis",
+                "Change over time",
+                f"Submitted stationary={str(reported_stationary).lower()}. "
+                f"Required stationary={str(stationary).lower()}.",
+                "diagnosis_time",
+            )
+        )
+    if not local_ok:
+        detail = (
+            f"Localization overlap {overlap}."
+            if overlap is not None
+            else "No localization overlap was recorded."
+        )
+        checks.append(
+            check(
+                "diagnosis",
+                "Affected qubits",
+                f"{detail} Required at least 0.500.",
+                "diagnosis_localization",
+            )
+        )
+    if not checks:
+        raise ValueError("Diagnosis components disagree with the recorded verdict")
+    return checks
+
+
+def check_review_path(path: Path, checks: list[dict]) -> Path:
+    if any(item["id"].startswith("diagnosis_") for item in checks):
+        return path.with_name(f"{path.stem}-detailed{path.suffix}")
+    return path
+
+
+def expand_diagnosis(checks: list[dict], details: list[dict]) -> list[dict]:
+    return [
+        part
+        for item in checks
+        for part in (details if details and item["id"] == "diagnosis" else [item])
+    ]
+
+
 def failed_checks(row: dict) -> list[dict]:
     if row["rule"] == "invalid_run":
         return [check("external", "External interruption or eligibility", row["status"])]
@@ -318,4 +390,5 @@ def followup_trace_rows(evidence: Path) -> Iterator[tuple[dict, Path]]:
             }
             row["checks"] = failed_checks(row)
             if row["checks"]:
+                row["diagnosis_checks"] = diagnosis_checks(score)
                 yield row, events

@@ -12,7 +12,10 @@ from tempfile import NamedTemporaryFile
 
 from failure_trace_links import (
     check,
+    check_review_path,
     decoder_trace_records,
+    diagnosis_checks,
+    expand_diagnosis,
     failed_checks,
     followup_trace_rows,
     historical_trace_records,
@@ -73,17 +76,38 @@ def legacy_configuration(arm: str) -> str:
 
 
 def add_check_evidence(
-    row: dict, records: Iterable[tuple[int, str, str]], source_sha: str, review_path: Path
+    row: dict,
+    records: Iterable[tuple[int, str, str]],
+    source_sha: str,
+    review_path: Path,
+    diagnosis_detail: list[dict] | None = None,
 ) -> None:
-    terms = {item["id"]: EXCERPT_TERMS[item["kind"]] for item in row["checks"]}
-    if not review_path.is_file():
-        row["trace"] = latest_excerpts(records, terms)
-        return
-    review = load(review_path)
-    check_sha = digest(json.dumps(row["checks"], sort_keys=True).encode())
-    if review["source_sha256"] != source_sha or review["checks_sha256"] != check_sha:
-        raise ValueError("Check review does not bind to the displayed score and capture")
-    row["decision_links"] = verify_decision_links(records, review["links"], set(terms))
+    prior_checks = row["checks"]
+    if diagnosis_detail:
+        row["checks"] = expand_diagnosis(prior_checks, diagnosis_detail)
+    checks = row["checks"]
+    terms = {item["id"]: EXCERPT_TERMS[item["kind"]] for item in checks}
+    detailed_path = check_review_path(review_path, checks)
+    paths = [(detailed_path, checks)]
+    if detailed_path != review_path:
+        paths.append((review_path, prior_checks))
+    links = {}
+    for path, bound_checks in paths:
+        if not path.is_file():
+            continue
+        records = list(records)
+        review = load(path)
+        check_sha = digest(json.dumps(bound_checks, sort_keys=True).encode())
+        if review["source_sha256"] != source_sha or review["checks_sha256"] != check_sha:
+            raise ValueError("Check review does not bind to the displayed score and capture")
+        verified = verify_decision_links(records, review["links"], {c["id"] for c in bound_checks})
+        links = {key: link for key, link in verified.items() if key in terms}
+        break
+    if links:
+        row["decision_links"] = links
+    remaining = {key: term for key, term in terms.items() if key not in links}
+    if remaining:
+        row["trace"] = latest_excerpts(records, remaining)
 
 
 def historical_rows(evidence: Path, include_traces: bool) -> list[dict]:
@@ -258,6 +282,7 @@ def replication_rows(evidence: Path, include_traces: bool) -> tuple[list[dict], 
                         decoder_trace_records(event_path),
                         attempt["result"]["artifact_sha256"]["events.jsonl"],
                         event_path.parent / "trajectory-analysis" / "check-links.json",
+                        diagnosis_checks(score),
                     )
                     row["cause"] = review["review"]["cause"]
                     row["source_url"] = event_path.as_uri()
@@ -444,6 +469,7 @@ def main() -> None:
                 decoder_trace_records(events),
                 digest(events.read_bytes()),
                 events.parent / "trajectory-analysis" / "check-links.json",
+                row.pop("diagnosis_checks"),
             )
             cases.append(row)
             followup_count += 1
