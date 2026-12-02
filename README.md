@@ -1,8 +1,8 @@
 # Quantum Agent Bench
 
-The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error. The grader measures how much the decoder reduces errors on a separate hidden test set.
+Quantum Agent Bench gives an AI agent measurements from a simulated quantum device and asks what changed and how to fix it. For example, in readout, the agent can update the rule that tells the two qubit states apart. The grader tests that rule on separate measurements the agent has never seen.
 
-Quantum Agent Bench tests whether AI agents can diagnose and repair drift in three simulated stages of a superconducting quantum computer. Explore the [interactive walkthrough](https://quantum-agent-bench.pages.dev/) or open the [Kaggle notebook](https://www.kaggle.com/code/loganmann24/quantum-agent-bench).
+Explore the [interactive walkthrough](https://quantum-agent-bench.pages.dev/) or open the [Kaggle notebook](https://www.kaggle.com/code/loganmann24/quantum-agent-bench).
 
 ## Three environments
 
@@ -15,6 +15,8 @@ Quantum Agent Bench tests whether AI agents can diagnose and repair drift in thr
 The structured-output tasks follow the [public mismatch-track draft](https://github.com/pkarakala/qec-drift-bench/pull/1). The original error-correction track asks the agent to write a decoder. See the [scored Kaggle pilots](docs/kaggle-benchmarks-port.md) for results from all three structured tasks.
 
 ## Error-correction results
+
+The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error. The grader measures how much the decoder reduces errors on a separate hidden test set.
 
 **Task pass rate (%).** Every scored setting used the same 85 error-correction tasks. A task passes when the diagnosis is correct and the submitted decoder meets the recovery thresholds on held-out measurements.
 
