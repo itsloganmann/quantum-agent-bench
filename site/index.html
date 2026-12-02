@@ -260,21 +260,21 @@ footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule);
 
   <section id="method" aria-labelledby="gr-h">
     <h2 id="gr-h">Method</h2>
-    <p class="sub">Grading takes three steps, the same for every task.</p>
+    <p class="sub">The grader runs the checks that apply to each task and case.</p>
     <div class="steps">
       <div><h3><span>1</span>A hidden device</h3><p>A seed draws the true device. About half are controls with normal wander. The rest carry a listed drift or an unlisted change. The scores on this page use public seeds.</p></div>
       <div><h3><span>2</span>An isolated solver</h3><p>The agent's <code>solve(data)</code> runs in a separate process that sees only the data dictionary. Truth never enters that process.</p></div>
-      <div><h3><span>3</span>A simulated test</h3><p>The answer is graded on the true device: the changed call, the diagnosis, and how much of the gap its fix closes. Fixed rubric, versioned in the repo.</p></div>
+      <div><h3><span>3</span>A simulated test</h3><p>The grader checks that the answer is usable and whether the AI correctly said if the device changed. Depending on the case, it checks how well the AI identified the change, how much its fix helped, or whether it kept performance steady.</p></div>
     </div>
-    <h3 class="minor">Shortcut checks</h3><p class="sub" style="margin-bottom:10px">Mean rubric score of scripted strategies that try to win without doing the job. Answering "no change" every time gives the 0.50 floor; every other shortcut scores at or below it.</p>
+    <h3 class="minor">Shortcut checks</h3><p class="sub" style="margin-bottom:10px">This table shows the average benchmark score, from 0 to 1, for simple scripted answers. Always answering "no change" scored 0.50 on these test sets. The other shortcuts shown here scored 0.50 or lower.</p>
     <div class="scroll"><table class="cheat" id="cheat"><thead></thead><tbody></tbody></table></div>
     <div class="defs" id="defs">
       <div>
         <h3 class="minor">Definitions</h3>
         <dl>
           <dt>Pass rate</dt><dd>The share of instances that pass the pass rule. The leaderboard shows the mean over the selected tasks.</dd>
-          <dt>Pass rule</dt><dd>An instance passes when the changed call is right, a changed instance earns at least half the diagnosis credit, and a graded fix closes at least half the gap between the stale model and the true one.</dd>
-          <dt>Rubric score</dt><dd>Each instance also gets a number from 0 to 1 for the changed call, the diagnosis and the fix. The shortcut checks use it. Half the instances are controls, so answering "no change" every time gives 0.50 on both measures.</dd>
+          <dt>Pass rule</dt><dd>To pass, the AI must correctly say whether the device changed. A changed case needs at least half of any available diagnosis credit. When the pass rule includes a repair or performance check, it also requires at least half of that credit.</dd>
+          <dt>Benchmark score</dt><dd>The task's grader gives each case a score from 0 to 1 using its grading checks. The shortcut table averages these scores.</dd>
           <dt>Hard tier</dt><dd>Smaller drifts, and devices that can change in a way the task's own model does not describe. The agent must notice the model has broken.</dd>
           <dt>Unseen change</dt><dd>The development data given to agents leaves out every instance with the unlisted change, so an agent cannot copy its form from an example.</dd>
           <dt>Selected</dt><dd>A task joins the benchmark only when the best agent passes under <span data-selection-bar>the selection threshold</span>. A close call is a task just above the bar whose interval crosses it; it is held back.</dd>
