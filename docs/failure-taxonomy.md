@@ -30,6 +30,8 @@ Apply the first applicable gate:
 
 Nominal behavior uses at least 99.99% prediction agreement when recorded, with source inspection as a fallback. Decoder subtypes use implementation heuristics and can miss custom algorithms. The hierarchy partitions operational labels; it is not an independently validated causal theory.
 
+The failed-check view keeps each measured shortfall alongside the single primary label. Trace each shortfall from the grader result to the last relevant recorded step and the terminal decision. A missing link is marked in the review. See the [failure analysis](failure-analysis/README.md).
+
 ## Evidence and limits
 
 The review is score-aware and model-assisted. Four development labels contradict a measured repair floor; they remain raw, and they do not change frozen success scores. The 47 historical environment exclusions also remain recorded as a policy dispute. Current review coverage is 760/760 score-selected decoder episodes. The old hourly publisher and recurring launchers are stopped.

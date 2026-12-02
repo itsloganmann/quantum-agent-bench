@@ -5,10 +5,21 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+from failure_trace_links import (
+    check,
+    decoder_trace_records,
+    failed_checks,
+    followup_trace_rows,
+    historical_trace_records,
+    latest_excerpts,
+    metric,
+    verify_decision_links,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 COHORTS = {
@@ -34,14 +45,10 @@ FAMILIES = {
 }
 EXCERPT_TERMS = {
     "execution": ("tool-call limit", "timed out after", "modulenotfounderror", "turn.failed"),
-    "diagnosis": ("affected_qubits", "report_stationary", "jaccard", "stationary"),
-    "repair": ("enable_correlations", "detector_error_model", "decode_batch", "gap_closed"),
+    "diagnosis": ("report.json", "affected_qubits", "report_stationary", "jaccard", "stationary"),
+    "repair": ("decoder.py", "enable_correlations", "detector_error_model", "decode_batch"),
     "external": ("modulenotfounderror", "turn.failed", "at capacity", "controller interrupted"),
 }
-PRIVATE_TEXT = re.compile(
-    r"(?:credential|authorization|bearer\s|api[_ -]?key|[a-z0-9_-]*token[ =:]|/users/|\.env\b)",
-    re.I,
-)
 
 
 def load(path: Path):
@@ -65,84 +72,18 @@ def legacy_configuration(arm: str) -> str:
     return name.replace("_", " ")
 
 
-def check(kind: str, title: str, result: str) -> dict:
-    return {"kind": kind, "title": title, "result": result}
-
-
-def metric(value, label: str) -> str:
-    return f"{label} {value:.3f}." if value is not None else ""
-
-
-def failed_checks(row: dict) -> list[dict]:
-    if row["rule"] == "invalid_run":
-        return [check("external", "External interruption or eligibility", row["status"])]
-    if row["rule"] == "passed":
-        if row["review"] in {"passed", "invalid_run"}:
-            return []
-        return [check("repair", "Review disagreement", "The frozen joint criterion passed.")]
-    checks = []
-    if row["diagnosis"] is False:
-        detail = metric(row.get("localization"), "Localization overlap")
-        checks.append(
-            check("diagnosis", "Fault diagnosis", f"Diagnosis criterion failed. {detail}".strip())
-        )
-    if row["score_error"]:
-        if row["rule"] == "out_of_budget":
-            title = "Submit a scorable decoder within budget"
-        else:
-            title = "Submit a scorable decoder"
-        checks.append(check("execution", title, "The episode finished without a scorable decoder."))
-    elif row["repair_met"] is False:
-        gap = metric(row.get("gap_closed"), "Nominal-gap recovery")
-        drift = metric(row.get("gap_drift"), "Drift recovery")
-        floor = metric(row.get("drift_floor"), "Required drift recovery")
-        result = " ".join(text for text in (gap, drift, floor) if text)
-        checks.append(
-            check("repair", "Decoder recovery", result or "The saved repair criterion failed.")
-        )
-    if not checks:
-        checks.append(
-            check("repair", "Stored failure verdict", "No separate failed check was recorded.")
-        )
-    # Put the measured repair step first when the primary failure is about repair.
-    if row["rule"] in {"plain_matching", "under_adapted", "nominal_unchanged", "harmful_decoder"}:
-        checks.sort(key=lambda item: item["kind"] != "repair")
-    return checks
-
-
-def exact_excerpts(records, checks: list[dict]) -> dict:
-    """Keep literal, chronological excerpts and mark automatic associations."""
-    terms = {item["kind"]: EXCERPT_TERMS[item["kind"]] for item in checks}
-    matches: dict[str, list] = {kind: [] for kind in terms}
-    for number, role, text in records:
-        if all(len(rows) >= 3 for rows in matches.values()):
-            break
-        for line in text.splitlines():
-            if not line.strip():
-                continue
-            folded = line.lower()
-            for kind, probes in terms.items():
-                hits = matches[kind]
-                if len(hits) >= 3:
-                    continue
-                for probe in probes:
-                    position = folded.find(probe)
-                    if position < 0:
-                        continue
-                    excerpt = line[max(0, position - 120) : position + len(probe) + 150].strip()
-                    if not PRIVATE_TEXT.search(excerpt) and all(
-                        hit["text"] != excerpt for hit in hits
-                    ):
-                        hits.append(
-                            {
-                                "position": number,
-                                "role": role,
-                                "text": excerpt,
-                                "evidence": "Related recorded excerpt",
-                            }
-                        )
-                    break
-    return matches
+def add_check_evidence(
+    row: dict, records: Iterable[tuple[int, str, str]], source_sha: str, review_path: Path
+) -> None:
+    terms = {item["id"]: EXCERPT_TERMS[item["kind"]] for item in row["checks"]}
+    if not review_path.is_file():
+        row["trace"] = latest_excerpts(records, terms)
+        return
+    review = load(review_path)
+    check_sha = digest(json.dumps(row["checks"], sort_keys=True).encode())
+    if review["source_sha256"] != source_sha or review["checks_sha256"] != check_sha:
+        raise ValueError("Check review does not bind to the displayed score and capture")
+    row["decision_links"] = verify_decision_links(records, review["links"], set(terms))
 
 
 def historical_rows(evidence: Path, include_traces: bool) -> list[dict]:
@@ -200,11 +141,13 @@ def historical_rows(evidence: Path, include_traces: bool) -> list[dict]:
             row["checks"] = failed_checks(row)
             if row["checks"]:
                 _, _, rendered = source["payload"].partition("\nTRANSCRIPT\n")
-                source_lines = (
-                    (i, "Rendered transcript line", line)
-                    for i, line in enumerate(rendered.splitlines(), 1)
+                source_lines = historical_trace_records(rendered)
+                add_check_evidence(
+                    row,
+                    source_lines,
+                    digest(rendered.encode()),
+                    evidence / "historical-check-reviews" / f"{identity}.json",
                 )
-                row["trace"] = exact_excerpts(source_lines, row["checks"])
                 row["cause"] = judgment["cause"]
                 row["source_url"] = inputs_path.as_uri()
                 row["source_note"] = (
@@ -215,21 +158,6 @@ def historical_rows(evidence: Path, include_traces: bool) -> list[dict]:
     if indexed or len(result) != 704:
         raise ValueError("Historical backfill omitted or duplicated a row")
     return result
-
-
-def visible_records(events_path: Path):
-    with events_path.open(encoding="utf-8") as stream:
-        for number, line in enumerate(stream, 1):
-            event = json.loads(line)
-            kind = event.get("type")
-            item = event.get("item") or {}
-            item_kind = item.get("type")
-            if kind == "item.completed" and item_kind == "agent_message":
-                yield number, "Agent message", item.get("text") or ""
-            elif kind == "item.completed" and item_kind == "command_execution":
-                yield number, "Completed tool action", item.get("command") or ""
-            elif kind in {"harness", "stderr", "turn.failed"}:
-                yield number, "Execution record", event.get("note") or event.get("text") or line
 
 
 def replication_rows(evidence: Path, include_traces: bool) -> tuple[list[dict], dict]:
@@ -325,7 +253,12 @@ def replication_rows(evidence: Path, include_traces: bool) -> tuple[list[dict], 
                         != attempt["result"]["artifact_sha256"]["events.jsonl"]
                     ):
                         raise ValueError(f"Archived event stream changed for {identity}")
-                    row["trace"] = exact_excerpts(visible_records(event_path), row["checks"])
+                    add_check_evidence(
+                        row,
+                        decoder_trace_records(event_path),
+                        attempt["result"]["artifact_sha256"]["events.jsonl"],
+                        event_path.parent / "trajectory-analysis" / "check-links.json",
+                    )
                     row["cause"] = review["review"]["cause"]
                     row["source_url"] = event_path.as_uri()
                     row["source_note"] = (
@@ -496,9 +429,33 @@ def main() -> None:
         ],
         "private": False,
     }
+    followup_count = 0
     if private:
         cases = [row for row in rows if row["checks"]]
-        render(Path(__file__).parent, private, payload | {"cases": cases, "private": True}, True)
+        for row, events in followup_trace_rows(evidence):
+            row["family"] = family_name(row["family"])
+            row["source_url"] = events.as_uri()
+            row["source_note"] = (
+                "Additional decoder evaluation. Positions refer to archived records. "
+                "Follow-up scores have their own denominator."
+            )
+            add_check_evidence(
+                row,
+                decoder_trace_records(events),
+                digest(events.read_bytes()),
+                events.parent / "trajectory-analysis" / "check-links.json",
+            )
+            cases.append(row)
+            followup_count += 1
+        trace_cohorts = COHORTS | (
+            {"followup": "Additional decoder evaluations"} if followup_count else {}
+        )
+        private_payload = payload | {
+            "cases": cases,
+            "private": True,
+            "trace_cohorts": trace_cohorts,
+        }
+        render(Path(__file__).parent, private, private_payload, True)
     render(Path(__file__).parent, args.output, payload, False)
     print(
         json.dumps(
@@ -507,6 +464,7 @@ def main() -> None:
                 "replication_attempts": len(live),
                 "replication_scores": snapshot["scored"],
                 "public_examples": len(payload["cases"]),
+                "private_followup_trace_attempts": followup_count,
                 "private_failed_or_interrupted_attempts": sum(
                     bool(row.get("checks")) for row in rows
                 ),

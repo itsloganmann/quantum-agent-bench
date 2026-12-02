@@ -188,12 +188,26 @@ function drawTrail(run, index) {
   }
   trail.append(...titles);
   const timeline = node("ol");
-  const excerpts = run.trace?.[selected.kind] || [];
+  const verdict = node("li");
+  verdict.append(node("strong", "Recorded grader result"), node("p", selected.title), node("p", selected.result));
+  timeline.append(verdict);
+  const checkId = selected.id || selected.kind;
+  const reviewed = run.decision_links?.[checkId];
+  const excerpts = reviewed ? [
+    { ...reviewed.last_relevant, evidence: "Last relevant recorded step" },
+    { ...reviewed.terminal_decision, evidence: "Terminal decision" },
+  ] : run.trace?.[checkId] || [];
   if (!excerpts.length) trail.append(node("p", "No check-specific excerpt was located in the saved view.", "small"));
   for (const entry of excerpts) {
     const item = node("li");
     const info = [entry.evidence, entry.role, entry.position ? "line " + entry.position : ""].filter(Boolean);
-    item.append(node("p", info.join(" · "), "small"), node("pre", entry.text));
+    item.append(node("p", info.join(" · "), "small"));
+    item.append(entry.text ? node("pre", entry.text) : node("p", "The capture does not establish this step."));
+    timeline.append(item);
+  }
+  if (reviewed) {
+    const item = node("li");
+    item.append(node("strong", "How the decision affected this check"), node("p", reviewed.explanation));
     timeline.append(item);
   }
   if (run.cause) {
@@ -201,9 +215,6 @@ function drawTrail(run, index) {
     item.append(node("strong", "Recorded trajectory review"), node("p", reviewLabel + " · " + run.cause));
     timeline.append(item);
   }
-  const verdict = node("li");
-  verdict.append(node("strong", "Recorded verdict"), node("p", selected.title), node("p", selected.result));
-  timeline.append(verdict);
   trail.append(timeline);
 }
 
@@ -271,12 +282,12 @@ function route() {
 const cohortOptions = Object.entries(data.cohorts);
 addOptions("cohort", cohortOptions, "All evaluations");
 $("cohort").value = "fresh";
-addOptions("trace-cohort", cohortOptions, "All evaluations");
+addOptions("trace-cohort", Object.entries(data.trace_cohorts || data.cohorts), "All evaluations");
 addOptions("trace-mode", [...data.codebook.map(leaf => [leaf.label, leaf.l3]), ["invalid_run", labelName("invalid_run")]], "All failure modes");
 $("snapshot").textContent = format(data.snapshot.scored) + " of " + format(data.snapshot.planned) +
   " replication scores verified · " + data.snapshot.checked.slice(0, 10) + " UTC";
 $("trace-coverage").textContent = data.private
-  ? "Filter the saved trajectories. Each failed check ends with the recorded verdict."
+  ? "Filter the saved trajectories. Each failed check starts with the recorded grade."
   : "Source-verified examples from the historical evaluation and the replication.";
 for (const id of ["cohort", "configuration", "family", "lens"]) $(id).addEventListener("change", drawTaxonomy);
 for (const id of ["trace-cohort", "trace-configuration", "trace-family", "trace-sort"]) $(id).addEventListener("change", drawTraces);
