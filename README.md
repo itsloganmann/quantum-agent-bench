@@ -2,7 +2,7 @@
 
 Quantum Agent Bench gives an AI agent measurements from a simulated quantum device and asks what changed and how to fix it. For example, in readout, the agent can update the rule that tells the two qubit states apart. The grader tests that rule on separate measurements the agent has never seen.
 
-Explore the [interactive walkthrough](https://quantum-agent-bench.pages.dev/) or open the [Kaggle notebook](https://www.kaggle.com/code/loganmann24/quantum-agent-bench).
+The interactive walkthrough also shows a separate Flux line distortion pilot. [Walkthrough](https://quantum-agent-bench.pages.dev/) · [Kaggle notebook](https://www.kaggle.com/code/loganmann24/quantum-agent-bench)
 
 ## Three environments
 
@@ -12,7 +12,7 @@ Explore the [interactive walkthrough](https://quantum-agent-bench.pages.dev/) or
 | [Error correction](https://github.com/pkarakala/qec-drift-bench/blob/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch/qec_drift_d3/TASK.md) | A Stim surface-code circuit and detector samples before and after a possible change | A diagnosis and a Stim detector error model for a fixed decoder | Diagnosis and logical error recovery on held-out shots |
 | [Readout](https://github.com/pkarakala/qec-drift-bench/blob/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch/readout_drift/TASK.md) | Labeled calibration measurements and eight unlabeled IQ batches | A drift diagnosis and Gaussian discriminator parameters | State assignment error on held-out measurements |
 
-The structured-output tasks follow the [public mismatch-track draft](https://github.com/pkarakala/qec-drift-bench/pull/1). The original error-correction track asks the agent to write a decoder. See the [scored Kaggle pilots](docs/kaggle-benchmarks-port.md) for results from all three structured tasks.
+The structured tasks ask the agent to submit data. The original error-correction track asks the agent to write a decoder. [Pinned structured task specifications](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch) · [Scored Kaggle pilots](docs/kaggle-benchmarks-port.md)
 
 ## Error-correction results
 
@@ -31,7 +31,7 @@ The study scored 1,955 evaluations across 23 supported model settings. N/A marks
 
 ## Paper and failure analysis
 
-- [Quantum Agent Bench workshop paper](paper/workshop-20261111/Quantum_Agent_Bench.pdf) covers the three environments and the completed error-correction study.
+- [Workshop preprint (PDF)](https://github.com/itsloganmann/quantum-agent-bench/blob/e3e611343103f8e6381c3984c6b3763dc4b12bb7/paper/workshop-20261111/Quantum_Agent_Bench.pdf) covers control pulses, error correction, readout, and the completed executable-decoder study.
 - [LaTeX source and build instructions](paper/workshop-20261111/README.md).
 - [Failure taxonomy and trajectory examples](docs/failure-analysis/README.md).
 - [Literature and novelty review](paper/workshop-20261111/LITERATURE_AND_NOVELTY_AUDIT.md).

@@ -1,6 +1,6 @@
 # Quantum Agent Bench on Kaggle
 
-The [three-environment walkthrough](https://quantum-agent-bench.pages.dev/) covers control pulses, error correction, and readout. The [structured tasks](https://github.com/pkarakala/qec-drift-bench/pull/1) grade pulse samples, detector error models, and Gaussian discriminators.
+The hosted pilot covers control pulses, error correction, and readout. The graders apply pulse samples, detector error models, and readout rules, respectively. The walkthrough also shows a separate Flux line distortion pilot. [Walkthrough](https://quantum-agent-bench.pages.dev/) · [Pinned task specifications](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch)
 
 ## Hosted pilot results (November 26, 2026)
 
@@ -10,7 +10,7 @@ The [three-environment walkthrough](https://quantum-agent-bench.pages.dev/) cove
 | [Error correction](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-error-correction-pilot/2) | 4 | 4 | 0.575 |
 | [Readout](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-readout-pilot/2) | 8 | 6 | 0.601 |
 
-Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. The [fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 across eight disclosed synthetic cases in a local run. The hosted Kaggle results above are separate model runs. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
+Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. The [fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 across eight disclosed synthetic cases in a local run. The hosted Kaggle results above are separate model runs. The preprint describes the tasks, scores, and limitations. [Workshop preprint (PDF)](https://github.com/itsloganmann/quantum-agent-bench/blob/e3e611343103f8e6381c3984c6b3763dc4b12bb7/paper/workshop-20261111/Quantum_Agent_Bench.pdf)
 
 ## Original error-correction port plan (November 8, 2026)
 
