@@ -35,7 +35,7 @@ The follow-up has 45 tasks, with 15 each for control pulses, error correction, a
 
 ## Paper and failure analysis
 
-- [Workshop preprint (PDF)](https://github.com/itsloganmann/quantum-agent-bench/blob/e3e611343103f8e6381c3984c6b3763dc4b12bb7/paper/workshop-20261111/Quantum_Agent_Bench.pdf) covers control pulses, error correction, readout, and the completed executable-decoder study.
+- [Workshop preprint (PDF)](paper/workshop-20261111/Quantum_Agent_Bench.pdf) covers control pulses, error correction, readout, and the completed executable-decoder study.
 - [LaTeX source and build instructions](paper/workshop-20261111/README.md).
 - [Failure taxonomy and trajectory examples](docs/failure-analysis/README.md).
 - [Literature and novelty review](paper/workshop-20261111/LITERATURE_AND_NOVELTY_AUDIT.md).

@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-01T00:15:41.057075+00:00",
+  "checked_utc": "2026-12-02T05:29:22.272626+00:00",
   "status": "verified",
   "pdf_pages": 8,
   "main_text_pages": 4,
@@ -11,8 +11,8 @@
     7,
     8
   ],
-  "pdf_sha256": "0c5d24017dfbb71e2735ca0d0a51d68b34f4769e7f9d0f6019d037d27f6afb29",
-  "pdf_bytes": 264594,
+  "pdf_sha256": "8903a8d8a5b771079466017ed3579cb9e77d52f7e9d22c5a1384dbcae1e1c433",
+  "pdf_bytes": 264994,
   "authors": [
     "Logan Mann",
     "Pranav Reddy"
@@ -29,7 +29,7 @@
   "page_geometry": [
     {
       "page": 1,
-      "words": 576,
+      "words": 599,
       "words_outside_page": 0
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "page": 4,
-      "words": 505,
+      "words": 531,
       "words_outside_page": 0
     },
     {

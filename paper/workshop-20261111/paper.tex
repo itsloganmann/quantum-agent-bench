@@ -28,7 +28,7 @@
 \printAffiliationsAndNotice{}
 \hypersetup{pdfsubject={Research preprint}}
 \begin{abstract}
-Quantum Agent Bench tests diagnosis and repair in three simulated environments: control pulses, quantum error correction, and readout. A 20-case pilot demonstrates hosting feasibility. A separate executable-decoder study evaluates 23 Codex configurations on the same 85 fresh-seed surface-code tasks. \FreshAbstractResult{} A fixed baseline passes 30.6\% of eligible decoder tasks. A three-level taxonomy and score-linked trajectory reviews distinguish repair, delivery, and diagnosis failures.
+Quantum Agent Bench asks AI agents to find what changed in a simulated quantum device and propose a fix. We test the fix on separate measurements. A 20-case hosted pilot covers control pulses, error correction, and readout. A separate study evaluates 23 Codex configurations on the same 85 surface-code tasks with fresh seeds. \FreshAbstractResult{} A fixed baseline passes 30.6\% of eligible tasks. A three-level taxonomy and trajectory reviews distinguish repair, delivery, and diagnosis failures.
 \end{abstract}
 
 \begin{table*}[t]
@@ -44,7 +44,7 @@ Model & Low & Medium & High & Very high & Maximum & Ultra\\\midrule
 \end{table*}
 
 \section{Introduction}
-Drift can change how a gate rotates a qubit, where errors occur during a computation, or how measurement signals map to classical bits. Quantum Agent Bench separates two measurements that matter at each stage. The diagnosis is checked against a planted change, and the submitted repair is applied in the simulator. Cases with no change test whether the agent preserves the existing calibration.
+An AI agent receives measurements from a simulated quantum device. In readout, for example, a change can shift the signals for the two qubit states. The agent estimates what shifted and can submit a new rule for telling the states apart. The grader checks the diagnosis against the simulated change and tests the rule on measurements the agent has never seen. Cases with no change test whether the agent preserves the existing calibration.
 
 \section{Three structured environments}
 The \href{https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch}{task specifications} define three independent simulations. Each provides nominal calibration and recent observations. In every case the model reports whether the device changed, estimates the change, and submits a repair.
@@ -68,7 +68,7 @@ Readout & 8 & 6 & 0.601\\\bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:pilot} reports the \href{https://github.com/itsloganmann/quantum-agent-bench/blob/27917c95cc87b18214a0c7876241d013e4509977/docs/kaggle-benchmarks-port.md}{hosted pilot}. No pilot error-correction case qualified for recovery-gap credit. A fixed calibration-only readout response scored 0.5000 across eight disclosed synthetic cases when replayed locally with the original grader. The small case sets and distinct rubrics support a feasibility demonstration.
+Table~\ref{tab:pilot} reports the \href{https://github.com/itsloganmann/quantum-agent-bench/blob/ded5bc81bbd1c6adb7a1ac0b533aa2ed41be0fe4/docs/kaggle-benchmarks-port.md}{hosted pilot}. No pilot error-correction case qualified for recovery-gap credit. A fixed calibration-only readout response scored 0.5000 across eight disclosed synthetic cases when replayed locally with the original grader. The small case sets and distinct rubrics support a feasibility demonstration.
 
 \section{Executable-decoder task}
 \subsection{Visible evidence and hidden scoring}
@@ -155,10 +155,10 @@ Quantum-Harbor evaluates agents retuning a lattice-surgery decoder under hidden 
 Appendix~\ref{app:artifacts} documents overlap with prior benchmarks and decoders.
 
 \section{Limitations and reproducibility}
-The three simulations isolate individual stages. Fresh seeds vary tasks within selected families. Agents retain network access, leaving open exposure to public benchmark material. Provider weights may vary. On a shared laptop, host activity can affect timeouts. Historical linkage is imperfect, and repair subtypes rely on source heuristics. A paired ablation of plain and correlated matching on the same fitted models could test the cause of repair failures.
+The three simulations isolate individual stages. In a separate one-qubit check, two phase errors cancel and give the expected final bit. Comparing the exact state with its reference before the gates that set how it is measured reveals the earlier error. Fresh seeds vary tasks within selected families. Network access leaves open exposure to public material. Model weights and host load may vary. Historical linkage is imperfect, and repair subtypes use source heuristics. A paired test of plain and correlated matching on the same fitted models could probe the cause of repair failures.
 
 \paragraph{Artifact and reproducibility.}
-The \href{https://github.com/itsloganmann/quantum-agent-bench}{repository} includes the LaTeX source, figure data, literature audit, and failure analysis. A \href{https://quantum-agent-bench.pages.dev/}{3D walkthrough} links to each structured task.
+The \href{https://github.com/itsloganmann/quantum-agent-bench}{repository} provides source, figure data, a literature audit, and failure analysis. The \href{https://quantum-agent-bench.pages.dev/}{walkthrough} also shows a separate Flux pilot.
 
 \label{sec:main-end}
 \clearpage
