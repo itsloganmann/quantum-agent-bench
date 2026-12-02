@@ -491,7 +491,7 @@ def main() -> None:
         "groups": counts_only(rows),
         "codebook": load(paper / "hierarchical-taxonomy.json")["codebook"],
         "cases": [
-            curated_case(paper / "trajectory-example.json"),
+            curated_case(ROOT / "docs/failure-analysis/validation-shape-example.json"),
             curated_case(ROOT / "docs/failure-analysis/moving-fault-example.json", fresh=True),
         ],
         "private": False,

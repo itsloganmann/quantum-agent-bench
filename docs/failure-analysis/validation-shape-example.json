@@ -1,0 +1,12 @@
+{
+  "review_label": "harmful_decoder",
+  "frozen_gap_closed": -14.754074074074074,
+  "code_fragments": [
+    "p=m.decode_batch(z['det'])",
+    "y=z['obs'][:,0]",
+    "np.mean(p!=y)"
+  ],
+  "observed_stdout_prefix": "val.npz err 0.26542211",
+  "review_excerpt": "The agent mismeasured nominal matching by broadcasting predictions against labels in `np.mean(p!=y)`, then replaced it with a supervised ensemble.",
+  "quotation_notes": "Code fragments are exact substrings after decoding the recorded shell quoting. Line breaks are presentation-only. Output is an exact prefix; elapsed time and paths omitted. No internal reasoning is quoted."
+}
