@@ -12,6 +12,20 @@ The hosted pilot covers control pulses, error correction, and readout. The grade
 
 Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. The [fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 across eight disclosed synthetic cases in a local run. The hosted Kaggle results above are separate model runs. The preprint describes the tasks, scores, and limitations. [Workshop preprint (PDF)](https://github.com/itsloganmann/quantum-agent-bench/blob/e3e611343103f8e6381c3984c6b3763dc4b12bb7/paper/workshop-20261111/Quantum_Agent_Bench.pdf)
 
+## Additional hosted results (December 2026)
+
+| Model | Control pulses | Readout |
+| --- | ---: | ---: |
+| GPT-6.2 Astra | 49.9% | 0.0% |
+| GPT-6.2 Sol | 14.4% | 0.0% |
+| GPT-6 Luna | 1.8% | 13.0% |
+| GPT-5.6 Luna | 0.0% | 9.2% |
+| GPT-5.4 mini | 0.0% | 0.0% |
+| Claude Opus 5.5 | 0.0% | 0.0% |
+| Gemini 3.8 Flash | 37.0% | 49.2% |
+
+Each percentage averages scores across 16 held-out cases. All models received the same inputs within each environment. The rubric gives zero credit for invalid submissions. GPT-6.2 Astra and GPT-6.2 Sol had no valid submissions in the hosted readout task. The local Codex follow-up uses revised tasks and measures performance separately.
+
 ## Original error-correction port plan (November 8, 2026)
 
 **Status: scored deployment is blocked on isolation and run limits.** The API harness
