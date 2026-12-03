@@ -31,7 +31,7 @@ These are the 1,955 scores from the completed error-correction study across 23 m
 
 ## Three-environment follow-up
 
-The follow-up has 45 tasks, with 15 each for control pulses, error correction, and readout. It uses 15 of the original error-correction tasks and fresh simulated cases for control pulses and readout. Ten supported Codex models run each task once at high reasoning effort, for 450 planned rollouts. The follow-up uses the same tasks for every model and reports scores by environment.
+The follow-up has 45 tasks, with 15 each for control pulses, error correction, and readout. It uses 15 of the original error-correction tasks and fresh simulated cases for control pulses and readout. Eleven Codex model configurations run each task once at high reasoning effort, for 495 planned rollouts. The follow-up uses the same tasks for every model and reports scores by environment.
 
 ## Paper and failure analysis
 
