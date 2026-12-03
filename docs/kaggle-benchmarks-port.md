@@ -21,6 +21,7 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | GPT-6 Luna | 1.8% | 13.0% |
 | GPT-5.6 Luna | 0.0% | 9.2% |
 | GPT-5.4 mini | 0.0% | 0.0% |
+| GPT-5.4 nano | 6.3% | 0.0% |
 | Claude Opus 5.5 | 0.0% | 0.0% |
 | Gemini 3.8 Flash | 37.0% | 49.2% |
 
