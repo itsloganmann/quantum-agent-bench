@@ -14,6 +14,11 @@ env -u MISMATCH_SEED -u MISMATCH_ABLATE uv run --locked --python 3.12.13 \
   python -Im qec_drift.readout_drift.evaluate --quick --tier hard --report report.json
 ```
 
+Use the copied project environment created above. On macOS, `uv run --isolated --with`
+can resolve NumPy in uv's archive cache, which the sandboxed solver cannot read,
+even with `--link-mode copy`. A report with NumPy import errors indicates an
+installation failure. A successful replay has `summary.errors` equal to zero.
+
 The expected output is `0.5000`. The report lists eight cases, in order:
 `4001`, `4004`, `4006`, `4009`, `4016`, `4017`, `4018`, `4019`.
 All eight submissions are valid. The first four score 0 and the last four score 1.
