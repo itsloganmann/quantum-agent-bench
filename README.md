@@ -44,6 +44,8 @@ The follow-up has 45 tasks, with 15 each for control pulses, error correction, a
 
 [Install the readout grader and replay the eight public cases](https://github.com/itsloganmann/quantum-agent-bench/blob/main/docs/readout-release.md).
 
+[Check decoder annotations in a Stim and Cirq round trip](docs/stimcirq-replay.md).
+
 ```sh
 uv sync --all-groups
 uv run pytest -m "not slow"
