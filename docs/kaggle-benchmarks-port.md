@@ -25,6 +25,7 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | Claude Opus 5.5 | 0.0% | 0.0% |
 | Gemini 3.8 Flash | 37.0% | 49.2% |
 | Gemini 4 Hydrogen | 12.5% | 42.3% |
+| Gemma 4 26B A4B | 0.0% | 10.6% |
 
 Each percentage averages scores across 16 held-out cases. All models received the same inputs within each environment. The rubric gives zero credit for invalid submissions. GPT-6.2 Astra and GPT-6.2 Sol had no valid submissions in the hosted readout task. The local Codex follow-up uses revised tasks and measures performance separately.
 
