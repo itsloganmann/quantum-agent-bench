@@ -60,6 +60,8 @@ Control-pulse and readout scores average held-out rubric credit. Logical errors 
 
 ## Reproduce
 
+For software citations, use the [v0.3.0 archive](https://doi.org/10.5281/zenodo.24754604). [Citation metadata](CITATION.cff).
+
 [Install the readout grader and replay the eight public cases](https://github.com/itsloganmann/quantum-agent-bench/blob/main/docs/readout-release.md).
 
 [Check decoder annotations in a Stim and Cirq round trip](docs/stimcirq-replay.md).
