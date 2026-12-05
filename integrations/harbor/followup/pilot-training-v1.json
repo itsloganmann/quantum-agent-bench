@@ -1,0 +1,225 @@
+{
+  "scope": "Disclosed synthetic training examples for individual fixtures",
+  "split": "pilot-training-v1",
+  "examples": [
+    {
+      "task": "pulse-budget-v2",
+      "observation": {
+        "max_ms": 181,
+        "min_shots": 96,
+        "min_lower_95": 0.917,
+        "protocols": {
+          "short": {
+            "search_size": 2,
+            "milliseconds": 71,
+            "shots": 128,
+            "successes": 128
+          },
+          "local": {
+            "search_size": 4,
+            "milliseconds": 120,
+            "shots": 192,
+            "successes": 187
+          },
+          "refined": {
+            "search_size": 8,
+            "milliseconds": 144,
+            "shots": 256,
+            "successes": 256
+          },
+          "wide": {
+            "search_size": 16,
+            "milliseconds": 215,
+            "shots": 352,
+            "successes": 349
+          }
+        }
+      },
+      "example_submission": {
+        "protocol": "refined",
+        "lower_95": 0.9852161435741295
+      }
+    },
+    {
+      "task": "detector-transfer-v2",
+      "observation": {
+        "canonical": "8011c00100000280870fc02c01",
+        "wire": "d172d153515155d1c74ed10953"
+      },
+      "example_submission": {
+        "positions": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "wire_xor": 5,
+        "certify": false,
+        "odd_xor": 1
+      }
+    },
+    {
+      "task": "readout-window-v1",
+      "observation": {
+        "views": {
+          "view-a": {
+            "means": [
+              -0.5784,
+              1.4185
+            ],
+            "noise_sd": 0.5568,
+            "shots_per_state": 40
+          },
+          "view-b": {
+            "means": [
+              -0.7593,
+              1.3364
+            ],
+            "noise_sd": 0.547,
+            "shots_per_state": 40
+          }
+        },
+        "nominal_threshold": 0.0,
+        "noise_ceiling": 0.6,
+        "agreement_ceiling": 0.16,
+        "minimum_error_improvement": 0.008
+      },
+      "example_submission": {
+        "valid_window": true,
+        "rule": "view-b"
+      }
+    },
+    {
+      "task": "pulse-retune-v2",
+      "observation": {
+        "signed_residual_traces": {
+          "phase": [
+            -0.134,
+            -0.543,
+            -0.057,
+            -0.12,
+            -0.301
+          ],
+          "amplitude": [
+            -0.522,
+            -0.186,
+            -0.344,
+            -0.201,
+            0.033
+          ]
+        },
+        "probe_cost": {
+          "phase": 3,
+          "amplitude": 2,
+          "none": 0
+        },
+        "max_cost": 3,
+        "correction_angle": 0.38,
+        "other_axis_fraction": 0.69
+      },
+      "example_submission": {
+        "probe": "phase",
+        "after": {
+          "negative": "raise",
+          "positive": "lower",
+          "quiet": "retain",
+          "inconclusive": "retain"
+        },
+        "evidence_mean": -0.231
+      }
+    },
+    {
+      "task": "pqc-migration-v3",
+      "observation": {
+        "role": "artifact",
+        "active_standard": "legacy",
+        "deployed_versions": [
+          "4.4",
+          "2.4"
+        ],
+        "allowed_standards": [
+          "204"
+        ],
+        "compatibility": {
+          "203": [
+            {
+              "id": "E430-11-203-current",
+              "tested": [
+                "4.4",
+                "2.4"
+              ],
+              "pass": false
+            },
+            {
+              "id": "E430-11-203-legacy",
+              "tested": [
+                "4.4",
+                "0.1"
+              ],
+              "pass": true
+            }
+          ],
+          "204": [
+            {
+              "id": "E259-11-204-legacy",
+              "tested": [
+                "4.4",
+                "0.1"
+              ],
+              "pass": true
+            },
+            {
+              "id": "E259-11-204-current",
+              "tested": [
+                "4.4",
+                "2.4"
+              ],
+              "pass": true
+            }
+          ],
+          "205": [
+            {
+              "id": "E698-11-205-legacy",
+              "tested": [
+                "4.4",
+                "0.1"
+              ],
+              "pass": true
+            },
+            {
+              "id": "E698-11-205-current",
+              "tested": [
+                "4.4",
+                "2.4"
+              ],
+              "pass": false
+            }
+          ]
+        },
+        "dependency": {
+          "id": "gate-21",
+          "ready": false
+        },
+        "pilot_minutes": 23,
+        "priority": 18,
+        "shared_pilot_minutes": 116,
+        "pilot_dry_runs": {
+          "trials_per_profile": 16,
+          "successes": {
+            "alpha": 12,
+            "beta": 14,
+            "gamma": 13
+          }
+        }
+      },
+      "example_submission": {
+        "decision": "block",
+        "standard": null,
+        "evidence": null,
+        "reason": "dependency",
+        "steps": [],
+        "pilot_profile": null
+      }
+    }
+  ]
+}

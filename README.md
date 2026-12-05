@@ -14,6 +14,8 @@ The interactive walkthrough also shows a separate Flux line distortion pilot. [W
 
 The structured tasks ask the agent to submit data. The original error-correction track asks the agent to write a decoder. [Pinned structured task specifications](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch) · [Hosted Kaggle results](docs/kaggle-benchmarks-port.md)
 
+The [Harbor follow-up](integrations/harbor/followup/README.md) adds four simulator tasks and a separate post-quantum migration exercise, with calibration scores and disclosed training examples.
+
 ## Error-correction results
 
 The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error. The grader measures how much the decoder reduces errors on a separate hidden test set.

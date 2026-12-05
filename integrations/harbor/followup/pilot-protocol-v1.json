@@ -1,0 +1,37 @@
+{
+  "split": "challenge-v1",
+  "access": "operator-only",
+  "status": "seed and task contract frozen; no rollouts or tuning",
+  "seed_commitment_sha256": "c00bbd3ad574f880c2fdea7a203afa37f5bbaa1b9c5176217fee97653162678d",
+  "training_seed_commitment_sha256": "2285964da2c84f38385bb56671a14de7bf0a4403452153827da99ae9fcb780f3",
+  "training_examples_sha256": "2c73a195cedce0e88c27dea3ddf2fe2e6c51499122c25b948d1746d2ac5d86b9",
+  "tasks": [
+    "pulse-budget-v2",
+    "detector-transfer-v2",
+    "readout-window-v1",
+    "pulse-retune-v2",
+    "pqc-migration-v3"
+  ],
+  "models": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "effort": "high",
+  "matched_attempts_per_task_model_phase": 1,
+  "contract_sha256": {
+    "export.py": "2f699f451f5cf37f7b4363112886fab202e9e109f82827b3ca215e9a5d41e11e",
+    "fixtures.py": "6333a4f8059cd58eb3108a13ed3aa9c644825b3192fc4974a7db7a96f3eb0458",
+    "migration.py": "574122ab43a6b7f76226c418731a03f8e3c5ecd055b571f920e76af70ef74f39",
+    "verify.py": "1fdc7ca504c9d5e08cbb39d38e92498dbdd139fe90f94c72a9f5d5a07e30b026",
+    "tasks/pulse-budget-v2/instruction.md": "df621461a333ff07ae022e3fa55d8eb4e0a2e0201db7b7558d1c33f00f0a63da",
+    "tasks/pulse-budget-v2/task.toml": "0757589b222f0398bcea715c5f7608968e168f558b0c2213ea8787a6f23c9da5",
+    "tasks/detector-transfer-v2/instruction.md": "37f0f750f3eca494fba2d60c2ffbf01f6e8d105fb3198d8a22859d4cfa9bfd9d",
+    "tasks/detector-transfer-v2/task.toml": "b58d68423595b9d3f9b61d338314be28c9238dde648a9ae7a634419de6519d3e",
+    "tasks/readout-window-v1/instruction.md": "5d7f5d2103d3a9041b2533830404d5ec1ff6c30f078763b9b27bd320bde8803b",
+    "tasks/readout-window-v1/task.toml": "ddc65c0d165cd1f7b42e80ef10f56a603217049a69a95518bae8b64f315d2910",
+    "tasks/pulse-retune-v2/instruction.md": "38d1f2e67799eb58e45013b990ff838c38a49ee3bfec7c6d915f750c39c6dc14",
+    "tasks/pulse-retune-v2/task.toml": "4306a24f8ce23dd2742d27d978ad35718c6ca1610b3a8369c8b3bb2c0b052cc7",
+    "tasks/pqc-migration-v3/instruction.md": "d76c848ccbd9599b052977938e1c312bd15eb746725cc51a9a7deaf4ae73f71e",
+    "tasks/pqc-migration-v3/task.toml": "ca0bc74b87b74497038235d2d9b045068edefcb906ba4d1f9b72b0be579a761f"
+  }
+}

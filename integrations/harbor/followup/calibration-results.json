@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-12-05T16:33:59.044819+00:00",
+  "setting": "Codex subscription, high effort, text-only with tools disabled",
+  "simulator_task_count": 4,
+  "pqc_readiness_task_count": 1,
+  "accepted_rollouts": 10,
+  "accepted_case_reviews": 128,
+  "all_version_rollouts": 20,
+  "all_version_case_reviews": 240,
+  "model_infrastructure_failures": 0,
+  "harbor_infrastructure": {
+    "blocked_initial_setup_jobs": 1,
+    "unscored_verifier_trials": 10
+  },
+  "native_harbor_version": "0.27.0",
+  "native_harbor_checks": {
+    "pulse-budget-v2": {
+      "oracle": 1.0,
+      "nop": 0.0
+    },
+    "detector-transfer-v2": {
+      "oracle": 1.0,
+      "nop": 0.0
+    },
+    "readout-window-v1": {
+      "oracle": 1.0,
+      "nop": 0.0
+    },
+    "pulse-retune-v2": {
+      "oracle": 1.0,
+      "nop": 0.0
+    },
+    "pqc-migration-v3": {
+      "oracle": 1.0,
+      "nop": 0.0
+    }
+  },
+  "baseline_score_percent": {
+    "pulse-budget-v2": 60.743815104166664,
+    "detector-transfer-v2": 35.14999715801545,
+    "readout-window-v1": 42.22869873046875,
+    "pulse-retune-v2": 61.66666666666667,
+    "pqc-migration-v3": 27.4296875
+  },
+  "accepted_failed_checks": {
+    "balanced_error": 6,
+    "validity": 3,
+    "decision": 3,
+    "heldout_fidelity": 12,
+    "mapping": 6,
+    "probe": 8,
+    "pilot_run_stability": 5
+  },
+  "rollouts": [
+    {
+      "task": "pulse-budget-v1",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 8,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 8
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-budget-v1",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 8,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 8
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "detector-transfer-v1",
+      "environment": "error-correction",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 8,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 8
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "detector-transfer-v1",
+      "environment": "error-correction",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 8,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 8
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "readout-window-v1",
+      "environment": "readout",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 86.61880493164062,
+      "cases": 8,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 5,
+        "Repair / Choice or execution plan / balanced_error": 2,
+        "Diagnosis / Evidence or interpretation / validity": 1
+      },
+      "failed_checks": {
+        "balanced_error": 3,
+        "validity": 1,
+        "decision": 1
+      },
+      "terminal_decision_links": 5,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "readout-window-v1",
+      "environment": "readout",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 74.57275390625,
+      "cases": 8,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 5,
+        "Diagnosis / Evidence or interpretation / validity": 2,
+        "Repair / Choice or execution plan / balanced_error": 1
+      },
+      "failed_checks": {
+        "validity": 2,
+        "decision": 2,
+        "balanced_error": 3
+      },
+      "terminal_decision_links": 7,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-retune-v1",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 8,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 8
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-retune-v1",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 8,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 8
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pqc-migration-v1",
+      "environment": "pqc-readiness",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 12,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 12
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pqc-migration-v1",
+      "environment": "pqc-readiness",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 12,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 12
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-budget-v2",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 92.71158854166667,
+      "cases": 12,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 8,
+        "Repair / Choice or execution plan / heldout_fidelity": 4
+      },
+      "failed_checks": {
+        "heldout_fidelity": 4
+      },
+      "terminal_decision_links": 4,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-budget-v2",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 92.71158854166667,
+      "cases": 12,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 8,
+        "Repair / Choice or execution plan / heldout_fidelity": 4
+      },
+      "failed_checks": {
+        "heldout_fidelity": 4
+      },
+      "terminal_decision_links": 4,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "detector-transfer-v2",
+      "environment": "error-correction",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 98.75,
+      "cases": 12,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 9,
+        "Diagnosis / Evidence or interpretation / mapping": 3
+      },
+      "failed_checks": {
+        "mapping": 3
+      },
+      "terminal_decision_links": 3,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "detector-transfer-v2",
+      "environment": "error-correction",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 98.75,
+      "cases": 12,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 9,
+        "Diagnosis / Evidence or interpretation / mapping": 3
+      },
+      "failed_checks": {
+        "mapping": 3
+      },
+      "terminal_decision_links": 3,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-retune-v2",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 85.83333333333334,
+      "cases": 12,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 8,
+        "Repair / Choice or execution plan / probe": 4
+      },
+      "failed_checks": {
+        "probe": 4,
+        "heldout_fidelity": 2
+      },
+      "terminal_decision_links": 6,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pulse-retune-v2",
+      "environment": "control-pulses",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 85.83333333333334,
+      "cases": 12,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 8,
+        "Repair / Choice or execution plan / probe": 4
+      },
+      "failed_checks": {
+        "probe": 4,
+        "heldout_fidelity": 2
+      },
+      "terminal_decision_links": 6,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pqc-migration-v2",
+      "environment": "pqc-readiness",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 20,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 20
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pqc-migration-v2",
+      "environment": "pqc-readiness",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 100.0,
+      "cases": 20,
+      "accepted_version": false,
+      "primary_case_labels": {
+        "Full credit": 20
+      },
+      "failed_checks": {},
+      "terminal_decision_links": 0,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pqc-migration-v3",
+      "environment": "pqc-readiness",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "score_percent": 97.984375,
+      "cases": 20,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 17,
+        "Repair / Choice or execution plan / pilot_run_stability": 3
+      },
+      "failed_checks": {
+        "pilot_run_stability": 3
+      },
+      "terminal_decision_links": 3,
+      "failed_checks_without_visible_decision": 0
+    },
+    {
+      "task": "pqc-migration-v3",
+      "environment": "pqc-readiness",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "score_percent": 98.2421875,
+      "cases": 20,
+      "accepted_version": true,
+      "primary_case_labels": {
+        "Full credit": 18,
+        "Repair / Choice or execution plan / pilot_run_stability": 2
+      },
+      "failed_checks": {
+        "pilot_run_stability": 2
+      },
+      "terminal_decision_links": 2,
+      "failed_checks_without_visible_decision": 0
+    }
+  ]
+}
