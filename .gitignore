@@ -18,6 +18,7 @@ data/*/*
 !data/audits/development-closeout-20261109.json
 !data/audits/fresh-seed-closeout-20261110.json
 !data/audits/codex-replication-progress.json
+!data/audits/three-environment-results.json
 data/usage_log.jsonl
 results/
 .cache/

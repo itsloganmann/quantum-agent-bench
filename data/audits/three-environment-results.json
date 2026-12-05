@@ -1,0 +1,339 @@
+{
+  "error_correction_diagnosis_and_repair": {
+    "failed_checks_after_correct_diagnosis": {
+      "All 165": {
+        "decoder_scored": 64,
+        "drift_gap": 53,
+        "nominal_gap": 35
+      },
+      "Control": {
+        "decoder_scored": 11,
+        "nominal_gap": 11
+      },
+      "Moving faults": {
+        "decoder_scored": 43,
+        "drift_gap": 43,
+        "nominal_gap": 18
+      },
+      "Other drift": {
+        "decoder_scored": 10,
+        "drift_gap": 10,
+        "nominal_gap": 6
+      }
+    },
+    "groups": {
+      "All 165": {
+        "correct_diagnosis": 130,
+        "correct_diagnosis_but_failed": 64,
+        "diagnosis_percent": 78.8,
+        "incorrect_diagnosis": 35,
+        "joint_pass": 66,
+        "joint_pass_percent": 40,
+        "pass_given_correct_diagnosis_percent": 50.8,
+        "rollouts": 165
+      },
+      "Control": {
+        "correct_diagnosis": 33,
+        "correct_diagnosis_but_failed": 11,
+        "diagnosis_percent": 100,
+        "incorrect_diagnosis": 0,
+        "joint_pass": 22,
+        "joint_pass_percent": 66.7,
+        "pass_given_correct_diagnosis_percent": 66.7,
+        "rollouts": 33
+      },
+      "Moving faults": {
+        "correct_diagnosis": 61,
+        "correct_diagnosis_but_failed": 43,
+        "diagnosis_percent": 69.3,
+        "incorrect_diagnosis": 27,
+        "joint_pass": 18,
+        "joint_pass_percent": 20.5,
+        "pass_given_correct_diagnosis_percent": 29.5,
+        "rollouts": 88
+      },
+      "Other drift": {
+        "correct_diagnosis": 36,
+        "correct_diagnosis_but_failed": 10,
+        "diagnosis_percent": 81.8,
+        "incorrect_diagnosis": 8,
+        "joint_pass": 26,
+        "joint_pass_percent": 59.1,
+        "pass_given_correct_diagnosis_percent": 72.2,
+        "rollouts": 44
+      }
+    },
+    "scope": "All 11 model configurations on the 15 matched error-correction tasks."
+  },
+  "error_correction_joint_passes": 66,
+  "error_correction_trace_check_counts": {
+    "cited_terminal_decision": 173,
+    "earlier_observable_evidence": 211,
+    "failed_checks": 211,
+    "joint_passes": 66,
+    "missing_terminal_decision": 38,
+    "rollouts": 165,
+    "rollouts_with_failed_checks": 99
+  },
+  "failure_taxonomy_counts": {
+    "control-pulses": [
+      {
+        "level_1": "Repair",
+        "level_2": "Recovery",
+        "level_3": "Insufficient repair or harmful update",
+        "rollouts": 127
+      },
+      {
+        "level_1": "Diagnosis",
+        "level_2": "Change detection",
+        "level_3": "Missed change or false alarm",
+        "rollouts": 35
+      },
+      {
+        "level_1": "Submission",
+        "level_2": "Validation",
+        "level_3": "Missing or invalid response",
+        "rollouts": 2
+      },
+      {
+        "level_1": "Scoring",
+        "level_2": "Partial credit",
+        "level_3": "Other rubric shortfall",
+        "rollouts": 1
+      }
+    ],
+    "error-correction": [
+      {
+        "level_1": "Joint pass",
+        "level_2": null,
+        "level_3": null,
+        "rollouts": 66
+      },
+      {
+        "level_1": "Decoder repair",
+        "level_2": "Insufficient update",
+        "level_3": "Plain fitted matching",
+        "rollouts": 26
+      },
+      {
+        "level_1": "Decoder repair",
+        "level_2": "Insufficient update",
+        "level_3": "Under-adapted",
+        "rollouts": 25
+      },
+      {
+        "level_1": "Decoder repair",
+        "level_2": "Insufficient update",
+        "level_3": "Nominal unchanged",
+        "rollouts": 19
+      },
+      {
+        "level_1": "Decoder repair",
+        "level_2": "Regression",
+        "level_3": "Harmful decoder",
+        "rollouts": 18
+      },
+      {
+        "level_1": "Execution / delivery",
+        "level_2": "Budget or early stop",
+        "level_3": "Budget exhausted",
+        "rollouts": 9
+      },
+      {
+        "level_1": "Diagnosis / report",
+        "level_2": "Report correctness",
+        "level_3": "Misdiagnosis",
+        "rollouts": 1
+      },
+      {
+        "level_1": "Execution / delivery",
+        "level_2": "Scoring execution",
+        "level_3": "Broken decoder",
+        "rollouts": 1
+      }
+    ],
+    "readout": [
+      {
+        "level_1": "Diagnosis",
+        "level_2": "Change type",
+        "level_3": "Incorrect or incomplete change type",
+        "rollouts": 107
+      },
+      {
+        "level_1": "Diagnosis",
+        "level_2": "Change detection",
+        "level_3": "Missed change or false alarm",
+        "rollouts": 32
+      },
+      {
+        "level_1": "Diagnosis",
+        "level_2": "Change magnitude",
+        "level_3": "Incorrect or incomplete magnitude",
+        "rollouts": 19
+      },
+      {
+        "level_1": "Repair",
+        "level_2": "Recovery",
+        "level_3": "Insufficient repair or harmful update",
+        "rollouts": 5
+      },
+      {
+        "level_1": "Submission",
+        "level_2": "Validation",
+        "level_3": "Missing or invalid response",
+        "rollouts": 1
+      },
+      {
+        "level_1": "Full credit",
+        "level_2": null,
+        "level_3": null,
+        "rollouts": 1
+      }
+    ]
+  },
+  "metrics": {
+    "control-pulses": "Mean held-out rubric percent",
+    "error-correction": "Mean percent of nominal logical errors avoided, floored at zero",
+    "readout": "Mean held-out rubric percent"
+  },
+  "models": [
+    {
+      "error_correction_joint_pass_percent": 66.7,
+      "model": "gpt-6.2-astra",
+      "percent": {
+        "control-pulses": 71.2,
+        "error-correction": 46.7,
+        "readout": 74
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 66.7,
+      "model": "gpt-6.2-sol",
+      "percent": {
+        "control-pulses": 65,
+        "error-correction": 47.7,
+        "readout": 72.4
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 80,
+      "model": "gpt-6.1-terra",
+      "percent": {
+        "control-pulses": 14,
+        "error-correction": 47,
+        "readout": 71.1
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 73.3,
+      "model": "gpt-6.1-sol",
+      "percent": {
+        "control-pulses": 62.2,
+        "error-correction": 47.7,
+        "readout": 71.8
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 66.7,
+      "model": "gpt-6-astra",
+      "percent": {
+        "control-pulses": 61,
+        "error-correction": 47,
+        "readout": 74.7
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 20,
+      "model": "gpt-6-sol",
+      "percent": {
+        "control-pulses": 14.6,
+        "error-correction": 22.4,
+        "readout": 64
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 0,
+      "model": "gpt-6-luna",
+      "percent": {
+        "control-pulses": 9.3,
+        "error-correction": 3.1,
+        "readout": 41.5
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 40,
+      "model": "gpt-5.6-sol",
+      "percent": {
+        "control-pulses": 28.6,
+        "error-correction": 34.2,
+        "readout": 55.4
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 26.7,
+      "model": "gpt-5.6-terra",
+      "percent": {
+        "control-pulses": 23.3,
+        "error-correction": 20.1,
+        "readout": 63.4
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 0,
+      "model": "gpt-5.6-luna",
+      "percent": {
+        "control-pulses": 9.9,
+        "error-correction": 3.1,
+        "readout": 54.2
+      }
+    },
+    {
+      "error_correction_joint_pass_percent": 0,
+      "model": "gpt-reserve",
+      "percent": {
+        "control-pulses": 7.7,
+        "error-correction": 2.8,
+        "readout": 49.1
+      }
+    }
+  ],
+  "reasoning_effort": "high",
+  "rollouts": 495,
+  "rollouts_by_environment": {
+    "control-pulses": 165,
+    "error-correction": 165,
+    "readout": 165
+  },
+  "schema_version": 1,
+  "structured_trace_check_counts": {
+    "control-pulses": {
+      "earlier_observable_evidence": 0,
+      "failed_checks": 627,
+      "no_final_message": 0,
+      "rollouts": 165,
+      "specific_submitted_field": 622,
+      "whole_final_answer_only": 5
+    },
+    "readout": {
+      "earlier_observable_evidence": 0,
+      "failed_checks": 581,
+      "no_final_message": 0,
+      "rollouts": 165,
+      "specific_submitted_field": 580,
+      "whole_final_answer_only": 1
+    }
+  },
+  "tasks": 45,
+  "tasks_per_environment": {
+    "control-pulses": 15,
+    "error-correction": 15,
+    "readout": 15
+  },
+  "verification": {
+    "decoder_run_index_sha256": "04239e97512d56adffae17b3f8187598d6463e1287b81dfc762fe50c5355dcd6",
+    "diagnosis_and_repair_index_sha256": "880ab3392d8e37b827e2bd4e9e64569e8243777ec2f0ab5e08c406b22ed2486a",
+    "structured_score_index_sha256": "1be68a837d44dd00789bf0eb8b33a9670c941abbb88de839c3a44910f49ce0ab",
+    "unrounded_grade_index_sha256": "477335bf3228614ca806950adf2ea3388006d5d8d19bfda75aaf5a0805146757"
+  },
+  "verified_utc": "2026-12-05T00:13:28.831999+00:00"
+}

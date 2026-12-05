@@ -97,3 +97,38 @@ The source-by-source novelty matrix covers adaptive QEC, learned decoding/contro
 We checked all 30 bibliography entries against primary records. Journal entries use publisher metadata. Preprints use arXiv dates and identifiers. The source bundle records the search through 26 November 2026 and describes how each cited work relates to the benchmark.
 
 The source bundle includes aggregate plotting inputs, pinned package versions, reference checks, style provenance, and file hashes. The paper uses the official ICML 2026 preprint style. Its four main-text pages exclude references and the appendix. Workshops may require a different template or anonymized submission.
+
+\section{Matched scores across the three environments}
+\label{app:matched-results}
+
+Eleven Codex configurations at high reasoning effort each attempted the same 45 tasks, with 15 per environment. We scored and reviewed all 495 rollouts. Error correction reuses selected tasks from the larger decoder study. The other environments use newly simulated cases. The locally scored control-pulse and readout tasks use revised versions with matched inputs across models.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\caption{Matched scores (\%). EC denotes error correction. Control-pulse and readout scores average held-out rubric credit. Error-correction gain is the mean reduction in logical errors relative to the nominal decoder, with negative gains scored as zero. An error-correction pass requires both correct diagnosis and sufficient decoder recovery.}
+\label{tab:matched-followup}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Model & Pulses & Readout & EC gain & EC pass\\\midrule
+GPT-6.2 Astra & 71.2 & 74.0 & 46.7 & 66.7\\
+GPT-6.2 Sol & 65.0 & 72.4 & 47.7 & 66.7\\
+GPT-6.1 Terra & 14.0 & 71.1 & 47.0 & 80.0\\
+GPT-6.1 Sol & 62.2 & 71.8 & 47.7 & 73.3\\
+GPT-6 Astra & 61.0 & 74.7 & 47.0 & 66.7\\
+GPT-6 Sol & 14.6 & 64.0 & 22.4 & 20.0\\
+GPT-6 Luna & 9.3 & 41.5 & 3.1 & 0.0\\
+GPT-5.6 Sol & 28.6 & 55.4 & 34.2 & 40.0\\
+GPT-5.6 Terra & 23.3 & 63.4 & 20.1 & 26.7\\
+GPT-5.6 Luna & 9.9 & 54.2 & 3.1 & 0.0\\
+GPT Reserve & 7.7 & 49.1 & 2.8 & 0.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{4\baselineskip}
+The primary failure mode on control pulses was insufficient recovery or a harmful repair (127 of 165 rollouts). For readout, the most frequent primary failure was an incorrect or incomplete change type (107 of 165). We assigned one primary category per rollout. For a rollout with two cases, the lower-scoring case determines the category.
+
+In the moving-fault tasks, 43 of 61 rollouts with a correct diagnosis still missed the drift-recovery threshold.
+
+For each failed grader check, reviewers traced the score back to the last relevant recorded evidence and the submitted decision when available. In error correction, 173 of 211 failed checks could be linked to an observable terminal decision. The repository includes grouped failure counts for all three environments.

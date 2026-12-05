@@ -31,7 +31,25 @@ These are the 1,955 scores from the completed error-correction study across 23 m
 
 ## Three-environment follow-up
 
-The follow-up has 45 tasks, with 15 each for control pulses, error correction, and readout. It uses 15 of the original error-correction tasks and fresh simulated cases for control pulses and readout. Eleven Codex model configurations run each task once at high reasoning effort, for 495 planned rollouts. The follow-up uses the same tasks for every model and reports scores by environment.
+We scored and reviewed all 495 rollouts. Eleven Codex model configurations ran the same 15 tasks in each environment at high reasoning effort.
+
+| Model | Control pulses | Readout | Logical errors avoided | Error-correction pass rate |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6.2 Astra | 71.2% | 74.0% | 46.7% | 66.7% |
+| GPT-6.2 Sol | 65.0% | 72.4% | 47.7% | 66.7% |
+| GPT-6.1 Terra | 14.0% | 71.1% | 47.0% | 80.0% |
+| GPT-6.1 Sol | 62.2% | 71.8% | 47.7% | 73.3% |
+| GPT-6 Astra | 61.0% | 74.7% | 47.0% | 66.7% |
+| GPT-6 Sol | 14.6% | 64.0% | 22.4% | 20.0% |
+| GPT-6 Luna | 9.3% | 41.5% | 3.1% | 0.0% |
+| GPT-5.6 Sol | 28.6% | 55.4% | 34.2% | 40.0% |
+| GPT-5.6 Terra | 23.3% | 63.4% | 20.1% | 26.7% |
+| GPT-5.6 Luna | 9.9% | 54.2% | 3.1% | 0.0% |
+| GPT Reserve | 7.7% | 49.1% | 2.8% | 0.0% |
+
+Control-pulse and readout scores average held-out rubric credit. Logical errors avoided measures the reduction relative to the nominal decoder, with negative reductions scored as zero. An error-correction task passes when the diagnosis is correct and the decoder meets the recovery thresholds.
+
+[Aggregate scores and failure taxonomy](data/audits/three-environment-results.json).
 
 ## Paper and failure analysis
 

@@ -8,7 +8,7 @@ Logan Mann and Pranav Reddy, University of California, Santa Barbara. The circul
 - [Literature and novelty review](LITERATURE_AND_NOVELTY_AUDIT.md) and [workshop format rules](WORKSHOP_FORMAT_RULES.md)
 - [Pass rates](evidence/model-pass-rates.json), [taxonomy counts](evidence/hierarchical-taxonomy.json), and [figure data](evidence/paper-aggregates.json)
 
-The paper describes the three simulated environments and a 20-case hosted pilot of their structured tasks. A separate executable-decoder study reports the percentage of tasks passed by each of 23 supported Codex configurations across the same 85 evaluation tasks. The appendix reports the earlier results on 23 tasks selected during development. The public data reproduce the figures and include one anonymous excerpt from an observable trajectory. Full replay of the executable-decoder study requires the private trajectory archive and scoring fixtures.
+The paper describes the three simulated environments and a 20-case hosted pilot of their structured tasks. A separate executable-decoder study reports the percentage of tasks passed by each of 23 supported Codex configurations across the same 85 evaluation tasks. The appendix reports the earlier results on 23 tasks selected during development. The public data reproduce the figures and include one anonymous excerpt from an observable trajectory. The appendix also gives matched scores from 495 rollouts across the three environments. [Follow-up score and failure data](../../data/audits/three-environment-results.json). Full replay of the executable-decoder study requires the private trajectory archive and scoring fixtures.
 
 ## Build
 
